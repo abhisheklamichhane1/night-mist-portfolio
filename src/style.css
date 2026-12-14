@@ -449,3 +449,17 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
 @keyframes ambient-clock-tick{to{transform:translateX(-50%) rotate(360deg)}}
 @media(max-width:650px){.ambient-clock{min-width:0;padding:6px 9px 6px 7px;gap:8px}.ambient-clock-face{width:35px;height:35px;flex-basis:35px}.clock-hour{height:8px}.clock-minute{height:12px}.clock-second{height:14px}.ambient-clock-copy strong{font-size:16px}.ambient-clock-copy small,.ambient-clock-copy em{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.clock-second{animation:none}}
+
+
+/* Quiet Space: immersive media layers and visual-library filters */
+.abbs-ambient{position:relative;isolation:isolate;overflow:hidden}
+.ambient-photo,.ambient-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease,transform 8s ease;z-index:-3}
+.ambient-photo{background-size:cover;background-position:center;animation:ambient-scene-arrive 1.4s ease both}
+.ambient-video{opacity:.92;pointer-events:none}
+.ambient-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 auto 22px;max-width:540px}
+.ambient-filter button{border:1px solid rgba(255,255,255,.24);border-radius:30px;padding:8px 12px;background:rgba(8,15,22,.28);color:rgba(255,255,255,.76);font:8px var(--mono);letter-spacing:1px;cursor:pointer;backdrop-filter:blur(10px);transition:background .25s,border-color .25s,color .25s,transform .25s}
+.ambient-filter button:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.65)}
+.ambient-filter button.active{background:rgba(238,229,199,.2);border-color:rgba(238,229,199,.82);color:#fff8e7;box-shadow:0 0 20px rgba(238,229,199,.12)}
+@keyframes ambient-scene-arrive{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@media(max-width:650px){.ambient-filter{gap:5px;margin-bottom:16px}.ambient-filter button{padding:7px 9px;font-size:7px;letter-spacing:.7px}}
+@media(prefers-reduced-motion:reduce){.ambient-photo{animation:none;transition:none}.ambient-filter button{transition:none}}
