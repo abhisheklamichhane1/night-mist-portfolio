@@ -549,3 +549,40 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
 .ambient-radio-hint,.ambient-radio-error{display:block;margin-top:6px;color:#cbb7dd;font:7px var(--mono);letter-spacing:.5px}
 .ambient-radio-error{color:#ffbdc9}
 @media(max-width:650px){.ambient-radio{margin-top:13px;padding:10px}.ambient-radio-top{align-items:flex-start;flex-direction:column}.ambient-radio-search{width:100%}.ambient-radio-filters{gap:5px}.ambient-radio-filters button{padding:7px 8px;font-size:6px}.ambient-radio-now{gap:7px}.ambient-radio-now label input{width:42px}.ambient-radio-stations button{max-width:175px}}
+
+
+/* Immersive full-screen Quiet Space mode */
+.abbs-ambient:fullscreen{width:100vw;height:100dvh;min-height:100dvh;max-height:100dvh;border:0;border-radius:0;overflow:auto;background:#080b14}
+.abbs-ambient:fullscreen .ambient-content{min-height:100dvh;padding:clamp(28px,4vw,68px);gap:clamp(18px,3vh,38px)}
+.abbs-ambient:fullscreen .ambient-topline{font-size:12px;letter-spacing:2px}
+.abbs-ambient:fullscreen .ambient-clock{min-width:390px;gap:28px;padding:22px 30px 22px 22px;border-radius:20px;border-color:rgba(245,226,255,.48);background:linear-gradient(135deg,rgba(17,22,31,.84),rgba(57,44,72,.72));box-shadow:0 24px 90px rgba(0,0,0,.4),0 0 55px rgba(210,177,241,.24),inset 0 1px rgba(255,255,255,.2);transform:scale(1.08);transform-origin:top right}
+.abbs-ambient:fullscreen .ambient-clock-face{flex-basis:104px;width:104px;height:104px;border-width:2px;box-shadow:0 0 45px rgba(226,215,173,.35),inset 0 0 22px rgba(255,255,255,.14)}
+.abbs-ambient:fullscreen .ambient-clock-face:before{inset:11px}
+.abbs-ambient:fullscreen .clock-hour{height:24px;width:3px}
+.abbs-ambient:fullscreen .clock-minute{height:36px;width:2px}
+.abbs-ambient:fullscreen .clock-second{height:39px}
+.abbs-ambient:fullscreen .ambient-clock-copy{gap:7px}
+.abbs-ambient:fullscreen .ambient-clock-copy small{font-size:11px;letter-spacing:2.5px}
+.abbs-ambient:fullscreen .ambient-clock-copy strong{font-size:clamp(40px,4.4vw,62px);letter-spacing:-1.5px}
+.abbs-ambient:fullscreen .ambient-clock-copy em{font-size:10px;letter-spacing:2px}
+.abbs-ambient:fullscreen .ambient-fullscreen{padding:13px 17px;font-size:12px}
+.abbs-ambient:fullscreen .ambient-center{width:min(900px,100%);padding:2vh 0}
+.abbs-ambient:fullscreen .ambient-center h3{font-size:clamp(78px,9vw,148px);letter-spacing:-8px;margin:28px 0 22px}
+.abbs-ambient:fullscreen .ambient-small-label{font-size:11px}
+.abbs-ambient:fullscreen .ambient-controls button{padding:17px 22px;font-size:12px}
+.abbs-ambient:fullscreen .ambient-audio{transform:scale(1.12);transform-origin:left center;margin:16px 0 18px}
+.abbs-ambient:fullscreen .ambient-radio{width:min(850px,100%);padding:19px 22px;background:rgba(9,12,22,.76);box-shadow:0 18px 60px rgba(0,0,0,.28),0 0 38px rgba(190,155,230,.13)}
+.abbs-ambient:fullscreen .ambient-radio-filters button{padding:11px 15px;font-size:9px}
+.abbs-ambient:fullscreen .ambient-radio-stations button{padding:10px 14px}
+.abbs-ambient:fullscreen .ambient-radio-stations button strong{font-size:11px}
+.abbs-ambient:fullscreen .ambient-bottom{font-size:11px;padding-top:22px}
+.abbs-ambient:fullscreen .ambient-bottom strong{font-size:20px}
+.abbs-ambient:fullscreen .ambient-progress button{width:32px;height:4px}
+.abbs-ambient:fullscreen .ambient-progress button.active{width:60px}
+.abbs-ambient:fullscreen .ambient-moon{width:clamp(130px,15vw,230px);right:17%;top:15%}
+.abbs-ambient:fullscreen .ambient-stars i{width:4px;height:4px;box-shadow:0 0 18px #fff}
+.abbs-ambient:fullscreen .ambient-photo{animation:ambient-photo-enter 1.6s ease both,ambient-drift 42s ease-in-out infinite alternate}
+.abbs-ambient:fullscreen .ambient-shade{background:linear-gradient(180deg,rgba(6,10,18,.18),rgba(6,10,18,.04) 30%,rgba(6,10,18,.24) 60%,rgba(5,8,15,.82)),linear-gradient(90deg,rgba(6,11,17,.36),transparent 82%)}
+@keyframes ambient-aurora{0%,100%{opacity:.12;transform:translateX(-4%) rotate(-8deg) scale(1)}50%{opacity:.34;transform:translateX(5%) rotate(7deg) scale(1.08)}}
+.abbs-ambient:after{content:"";position:absolute;z-index:-1;inset:-30%;pointer-events:none;background:conic-gradient(from 130deg at 50% 50%,transparent 0deg,rgba(117,211,194,.12) 45deg,transparent 105deg,rgba(183,140,230,.14) 190deg,transparent 260deg);filter:blur(55px);animation:ambient-aurora 24s ease-in-out infinite}
+@media(max-width:700px){.abbs-ambient:fullscreen .ambient-content{padding:18px;min-height:100dvh}.abbs-ambient:fullscreen .ambient-clock{min-width:0;gap:12px;padding:10px;transform:none}.abbs-ambient:fullscreen .ambient-clock-face{flex-basis:58px;width:58px;height:58px}.abbs-ambient:fullscreen .ambient-clock-copy strong{font-size:26px}.abbs-ambient:fullscreen .ambient-clock-copy small,.abbs-ambient:fullscreen .ambient-clock-copy em{font-size:7px}.abbs-ambient:fullscreen .ambient-center h3{font-size:clamp(55px,13vw,86px);letter-spacing:-4px}.abbs-ambient:fullscreen .ambient-radio{width:100%;padding:10px}.abbs-ambient:fullscreen .ambient-audio{transform:none}.abbs-ambient:fullscreen .ambient-bottom{gap:8px}}
