@@ -710,3 +710,19 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
  .abbs-ambient:fullscreen .ambient-clock-copy small,.abbs-ambient.mobile-fullscreen .ambient-clock-copy small{font-size:7px}
  .abbs-ambient:fullscreen .ambient-clock-copy em,.abbs-ambient.mobile-fullscreen .ambient-clock-copy em{font-size:6px}
 }
+
+
+/* Quiet Space: music-first immersive mode, rotating affirmations and visual journeys */
+.abbs-ambient .ambient-quote{max-width:650px;min-height:1.5em;margin-top:13px;color:rgba(255,255,255,.94);font-size:clamp(15px,1.5vw,22px);font-weight:450;line-height:1.45;text-shadow:0 2px 20px rgba(0,0,0,.75);animation:quiet-quote-in 1.1s ease both}
+@keyframes quiet-quote-in{from{opacity:0;transform:translateY(9px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.abbs-ambient .ambient-radio-reopen{display:inline-flex;align-items:center;gap:9px;margin-top:15px;padding:10px 15px;border:1px solid rgba(237,216,255,.44);border-radius:30px;background:rgba(13,17,27,.38);color:#fff;font:800 9px var(--mono);letter-spacing:1.3px;backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(0,0,0,.16);cursor:pointer;transition:background .25s,transform .25s}
+.abbs-ambient .ambient-radio-reopen:hover{background:rgba(175,139,211,.3);transform:translateY(-2px)}
+.abbs-ambient .ambient-radio{animation:radio-soft-enter .55s ease both}
+@keyframes radio-soft-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.abbs-ambient:has(.ambient-radio-reopen) .ambient-controls{opacity:.82}
+.abbs-ambient:has(.ambient-radio-reopen) .ambient-radio-reopen{margin-top:18px}
+.abbs-ambient:fullscreen .ambient-radio-reopen,.abbs-ambient.mobile-fullscreen .ambient-radio-reopen{font-size:11px;padding:13px 19px;letter-spacing:1.6px}
+.abbs-ambient:fullscreen .ambient-quote,.abbs-ambient.mobile-fullscreen .ambient-quote{font-size:clamp(18px,2vw,27px);max-width:780px}
+.abbs-ambient.mobile-fullscreen .ambient-radio-reopen{align-self:flex-start}
+.abbs-ambient .ambient-photo{transition:opacity 1.6s ease,transform 12s ease}
+@media(max-width:650px){.abbs-ambient .ambient-quote{font-size:14px;max-width:95%;margin-top:8px}.abbs-ambient .ambient-radio-reopen{font-size:8px;padding:9px 12px}.abbs-ambient:fullscreen .ambient-quote,.abbs-ambient.mobile-fullscreen .ambient-quote{font-size:16px}}
