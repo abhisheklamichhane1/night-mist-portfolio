@@ -137,6 +137,47 @@ function Music(){
  },[]);
  const filteredScenes=scenes.map((item,i)=>({item,i})).filter(x=>visualFilter==='all'||x.item.kind===visualFilter);const current=scenes[scene];const next=()=>{const p=filteredScenes.findIndex(x=>x.i===scene);setScene(filteredScenes[(p+1)%filteredScenes.length]?.i??0);};
  const localTime=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Hobart',hour:'2-digit',minute:'2-digit',hour12:true}).format(time);
+ const radioRef=useRef(null);
+ const [radioCategory,setRadioCategory]=useState('all');
+ const [radioSearch,setRadioSearch]=useState('');
+ const [radioResults,setRadioResults]=useState([]);
+ const [radioLoading,setRadioLoading]=useState(false);
+ const [radioError,setRadioError]=useState('');
+ const [radioStation,setRadioStation]=useState(null);
+ const [radioPlaying,setRadioPlaying]=useState(false);
+ const [radioVolume,setRadioVolume]=useState(.65);
+ const curatedStations=[
+  {name:'SomaFM · Drone Zone',country:'Global · Ambient / Peaceful',category:'peace',url:'https://ice1.somafm.com/dronezone-128-mp3',homepage:'https://somafm.com/dronezone/'},
+  {name:'SomaFM · Space Station',country:'Global · Space / Instrumental',category:'peace',url:'https://ice1.somafm.com/spacestation-128-mp3',homepage:'https://somafm.com/spacestation/'},
+  {name:'SomaFM · Lush',country:'Global · Dreamy / Chill',category:'sad',url:'https://ice1.somafm.com/lush-128-mp3',homepage:'https://somafm.com/lush/'},
+  {name:'SomaFM · Groove Salad',country:'Global · Downtempo / Chill',category:'peace',url:'https://ice1.somafm.com/groovesalad-128-mp3',homepage:'https://somafm.com/groovesalad/'},
+  {name:'Radio Paradise · Mellow Mix',country:'Global · Mellow / Eclectic',category:'sad',url:'https://stream.radioparadise.com/mellow-320',homepage:'https://radioparadise.com/'}
+ ];
+ const radioFilters=[{id:'all',label:'ALL STATIONS',tag:''},{id:'peace',label:'PEACE · FLUTE',tag:'ambient'},{id:'anime',label:'ANIME · SAD',tag:'anime'},{id:'nepali',label:'NEPALI INSTRUMENTS',tag:'nepali'},{id:'instrumental',label:'INSTRUMENTAL',tag:'instrumental'}];
+ const visibleCurated=curatedStations.filter(st=>radioCategory==='all'||(radioCategory==='peace'&&st.category==='peace')||(radioCategory==='sad'&&st.category==='sad'));
+ useEffect(()=>{
+  let alive=true;const controller=new AbortController();
+  const load=async()=>{setRadioLoading(true);setRadioError('');try{
+   const filter=radioFilters.find(x=>x.id===radioCategory)||radioFilters[0];
+   const query=radioSearch.trim();
+   const params=new URLSearchParams({limit:'45',hidebroken:'true',order:'clickcount',reverse:'true'});
+   if(query)params.set('name',query);
+   else if(filter.tag)params.set('tag',filter.tag);
+   if(radioCategory==='nepali'&&!query)params.set('country','Nepal');
+   const response=await fetch('https://de1.api.radio-browser.info/json/stations/search?'+params.toString(),{signal:controller.signal,headers:{'User-Agent':'AbbsQuietSpace/1.0'}});
+   if(!response.ok)throw new Error('Radio directory is temporarily unavailable.');
+   const data=await response.json();
+   if(alive)setRadioResults(data.filter(x=>x.url_resolved&&x.name).map(x=>({name:x.name,country:[x.country,x.tags].filter(Boolean).join(' · '),url:x.url_resolved,homepage:x.homepage||'',category:radioCategory})));
+  }catch(error){if(alive&&error.name!=='AbortError'){setRadioResults([]);setRadioError('Could not reach the free radio directory right now. Your featured stations are still available.');}}
+  finally{if(alive)setRadioLoading(false);}
+  };
+  const timer=setTimeout(load,260);
+  return()=>{alive=false;clearTimeout(timer);controller.abort();};
+ },[radioCategory,radioSearch]);
+ const playRadio=(station)=>{const player=radioRef.current;if(!player)return;setRadioStation(station);setRadioError('');player.src=station.url;player.volume=radioVolume;player.play().then(()=>setRadioPlaying(true)).catch(()=>{setRadioPlaying(false);setRadioError('This station did not start. Try another stream or open its station website.');});};
+ const toggleRadio=()=>{const player=radioRef.current;if(!player||!radioStation)return;if(radioPlaying){player.pause();setRadioPlaying(false);}else{player.play().then(()=>setRadioPlaying(true)).catch(()=>setRadioError('Tap play again to resume this stream.'));}};
+ const changeRadioVolume=value=>{setRadioVolume(value);if(radioRef.current)radioRef.current.volume=value;};
+ const radioItems=[...visibleCurated,...radioResults].filter((st,i,arr)=>arr.findIndex(x=>x.url===st.url)===i);
  return <section className="music-section section-wrap section-pad" id="music">
   <SectionTitle eyebrow="07 / A QUIETER CORNER">Find your <span className="muted">slow moment.</span></SectionTitle>
   <div ref={loungeRef} className="abbs-ambient" style={{'--scene-image':`url("${current.image}")`}}>
@@ -151,7 +192,23 @@ function Music(){
     <div className="ambient-bottom"><div><span className="ambient-scene-index">{String(scene+1).padStart(2,"0")} / {String(scenes.length).padStart(2,"0")} · {current.kind.toUpperCase()}</span><strong>{current.name}</strong></div><div className="ambient-progress">{scenes.map((s,i)=><button type="button" aria-label={`Show ${s.name}`} className={i===scene?'active':''} onClick={()=>setScene(i)} key={s.name}/>)}</div><span className="ambient-caption">A LITTLE ESCAPE, RIGHT HERE.</span></div>
    </div>
   </div>
-  <p className="ambient-footnote">Original Japanese-inspired flute ambience. If iPhone pauses audio after switching apps or locking the screen, tap Play again to resume.</p>
+  <section className="abbs-radio-station" aria-label="Free live radio station">
+   <div className="radio-heading"><div><span className="radio-kicker">ABBS RADIO · FREE LIVE STREAMS</span><h3>Your own <em>airwaves.</em></h3><p>Explore peaceful flute and ambient sounds, anime-inspired and emotional stations, Nepali instrumentals and more.</p></div><div className="radio-live-mark"><i/> LIVE RADIO</div></div>
+   <div className="radio-filters" role="group" aria-label="Filter radio stations">{radioFilters.map(f=><button type="button" key={f.id} className={radioCategory===f.id?'active':''} onClick={()=>setRadioCategory(f.id)}>{f.label}</button>)}</div>
+   <label className="radio-search"><span>⌕</span><input value={radioSearch} onChange={e=>setRadioSearch(e.target.value)} placeholder="Search free stations, artists or genres…" aria-label="Search radio stations"/><small>FREE DIRECTORY</small></label>
+   <div className="radio-player">
+    <div className="radio-disc" aria-hidden="true"><span>♫</span></div><div className="radio-now"><small>NOW TUNING IN</small><strong>{radioStation?.name||'Choose a station to begin'}</strong><span>{radioStation?.country||'Live internet radio · no account required'}</span></div>
+    <button type="button" className="radio-play-button" onClick={toggleRadio} disabled={!radioStation} aria-label={radioPlaying?'Pause radio':'Play radio'}>{radioPlaying?'Ⅱ':'▶'}</button>
+    <label className="radio-volume"><span>VOL</span><input type="range" min="0" max="1" step=".01" value={radioVolume} onChange={e=>changeRadioVolume(Number(e.target.value))} aria-label="Radio volume"/></label>
+    <audio ref={radioRef} preload="none" onEnded={()=>setRadioPlaying(false)} onPause={()=>setRadioPlaying(false)} onPlay={()=>setRadioPlaying(true)} onError={()=>{if(radioStation)setRadioError('Stream unavailable at the moment. Try another station.');}}/>
+   </div>
+   {radioError&&<p className="radio-status" role="status">{radioError}</p>}
+   <div className="radio-list-head"><span>AVAILABLE STATIONS</span><small>{radioLoading?'SEARCHING…':radioItems.length+' STATIONS FOUND'}</small></div>
+   <div className="radio-station-grid">{radioItems.slice(0,30).map((st,i)=><button type="button" className={'radio-station-card'+(radioStation?.url===st.url?' selected':'')} key={st.url} onClick={()=>playRadio(st)}><span className="radio-station-number">{String(i+1).padStart(2,'0')}</span><span className="radio-station-info"><strong>{st.name}</strong><small>{st.country||'Internet radio'}</small></span><span className="radio-station-play">{radioStation?.url===st.url&&radioPlaying?'Ⅱ':'▶'}</span></button>)}</div>
+   {!radioLoading&&!radioItems.length&&<p className="radio-empty">No matching streams appeared. Try another filter or search term.</p>}
+   <p className="radio-disclaimer">Streams are provided by independent broadcasters and the community Radio Browser directory. Availability, content and playback depend on each station; stations may change or go offline.</p>
+  </section>
+  <p className="ambient-footnote">Your own free live-radio lounge. Some streams may pause when the browser or device goes into the background.</p>
  </section>;
 }
 function AdSlot({placement='site'}){const enabled=import.meta.env.VITE_ADSENSE_ENABLED==='true';const client=import.meta.env.VITE_ADSENSE_CLIENT;const slot=placement==='game'?(import.meta.env.VITE_ADSENSE_SLOT_GAME||import.meta.env.VITE_ADSENSE_SLOT): (import.meta.env.VITE_ADSENSE_SLOT_SITE||import.meta.env.VITE_ADSENSE_SLOT);
