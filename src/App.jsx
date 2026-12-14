@@ -172,7 +172,7 @@ function Music(){
    if(query)params.set('name',query);
    else if(radioCategory==='nepali'){params.set('tag','nepali');params.set('countrycode','NP');}
    else if(radioCategory==='anime')params.set('tag','chillout');
-   else if(radioCategory==='focus')params.set('tag','focus');
+   else if(radioCategory==='focus')params.set('tag','ambient');
    else if(radioCategory==='guitar')params.set('tag','acoustic');
    else if(radioCategory==='peace'){params.set('tag','ambient');}
    else if(filter.tag)params.set('tag',filter.tag);
