@@ -88,8 +88,8 @@ export default function StickmanStory(){
  // HUD canvas overlay
  ctx.fillStyle='rgba(7,13,28,.55)';ctx.fillRect(14,12,250,42);ctx.fillStyle='#fff';ctx.font='bold 12px monospace';ctx.fillText('★ '+(game.score||0)+'     ♥ '+(game.lives||3)+'     ✦ '+(game.got?.length||0)+'/3',26,38);
  ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='10px monospace';ctx.fillText(chapterData.place, W-330,30);
- raf.current=requestAnimationFrame(loop);
- };raf.current=requestAnimationFrame(loop);return()=>{alive=false;cancelAnimationFrame(raf.current);};},[chapter,started,done]);
+ if(started&&!done&&!document.hidden)raf.current=requestAnimationFrame(loop);
+ };const schedule=()=>{if(alive&&started&&!done&&!document.hidden)raf.current=requestAnimationFrame(loop);};const onVisibility=()=>{if(!document.hidden&&started&&!done){last.current=0;schedule();}};document.addEventListener('visibilitychange',onVisibility);raf.current=requestAnimationFrame(loop);return()=>{alive=false;document.removeEventListener('visibilitychange',onVisibility);cancelAnimationFrame(raf.current);};},[chapter,started,done]);
  const switchCharacter=name=>{setActiveChar(name);setMessage(name==='ABHISHEK'?'You are controlling Abhishek.':'Meet '+name+' in the world and press E to hear their story.');};
  return <section className="stick-story stick-mario">
   <header className="mario-header"><div><span className="mario-eyebrow">AN ORIGINAL PLATFORM ADVENTURE · YOUR STORY, PLAYABLE</span><h3>THE LONG WAY <em>FORWARD</em></h3><p>Run, double-step across platforms, dodge glitch bots, collect memory stars and meet your adventure crew.</p></div><div className="mario-stats"><b>LEVEL {String(chapter+1).padStart(2,'0')} / 07</b><span>★ {hud.score} points</span><span>♥ {hud.lives} lives</span><span>✦ {hud.got} memories</span></div></header>
