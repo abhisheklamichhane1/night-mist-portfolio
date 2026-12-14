@@ -949,3 +949,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
 /* PERFORMANCE: reduce GPU and battery work on touch devices and low-motion setups. */
 @media (hover:none),(pointer:coarse){.cursor-glow{display:none!important}.mist-field{opacity:.12!important;filter:none!important}.mist-field:before,.mist-field:after{animation:none!important}.site-header{backdrop-filter:none!important}.local-clock{backdrop-filter:none!important}}
 @media (prefers-reduced-motion:reduce){.mist-field:before,.mist-field:after{animation:none!important}.cursor-glow{display:none!important}}
+
+/* LOW-POWER MODE: reduce expensive visual effects. */
+.noise{display:none!important}
+@media (hover:none),(pointer:coarse){.mist-field{display:none!important}.site-header{backdrop-filter:none!important}.local-clock{backdrop-filter:none!important}.ambient-grain{display:none!important}}
+@media (prefers-reduced-motion:reduce){.mist-field,.noise,.cursor-glow{display:none!important}}
