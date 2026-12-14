@@ -78,7 +78,35 @@ function Games(){return <section className="games-section section-wrap section-p
 function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);}
 function makePuzzle(){const board=[1,2,3,4,5,6,7,8,0];let empty=8,previous=-1;for(let n=0;n<160;n++){const options=[empty-3,empty+3,...(empty%3? [empty-1]:[]),...(empty%3!==2?[empty+1]:[])].filter(i=>i>=0&&i<9&&i!==previous);const pick=options[Math.floor(Math.random()*options.length)];[board[empty],board[pick]]=[board[pick],board[empty]];previous=empty;empty=pick;}return board;}
 function Music(){
- return <section className="music-section section-wrap section-pad" id="music"><SectionTitle eyebrow="07 / LOFI">Take a moment. <span className="muted">Tune in.</span></SectionTitle><div className="lofi-embed-wrap"><iframe src="https://www.lofi.cafe" title="lofi.cafe music lounge" loading="lazy" allow="autoplay; clipboard-write; fullscreen" referrerPolicy="strict-origin-when-cross-origin"/><a href="https://www.lofi.cafe" target="_blank" rel="noopener noreferrer">Open lofi.cafe in a new tab ↗</a></div></section>;
+ const scenes=[
+  {name:'Misty mountains',place:'Somewhere in the highlands',image:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=88',tone:'mountain'},
+  {name:'Quiet lake',place:'A little space to breathe',image:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2200&q=88',tone:'lake'},
+  {name:'Forest rain',place:'Let the noise fade away',image:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=88',tone:'forest'},
+  {name:'Ocean dusk',place:'Slow down with the tide',image:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=88',tone:'ocean'},
+  {name:'Evening sky',place:'A softer kind of night',image:'https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=2200&q=88',tone:'night'}
+ ];
+ const [scene,setScene]=useState(0);const [auto,setAuto]=useState(true);const [time,setTime]=useState(()=>new Date());
+ useEffect(()=>{const clock=setInterval(()=>setTime(new Date()),1000);return()=>clearInterval(clock);},[]);
+ useEffect(()=>{if(!auto)return;const timer=setInterval(()=>setScene(v=>(v+1)%scenes.length),18000);return()=>clearInterval(timer);},[auto]);
+ const current=scenes[scene];
+ const next=()=>setScene(v=>(v+1)%scenes.length);
+ const localTime=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Hobart',hour:'2-digit',minute:'2-digit',hour12:true}).format(time);
+ return <section className="music-section section-wrap section-pad" id="music">
+  <SectionTitle eyebrow="07 / A QUIETER CORNER">Find your <span className="muted">slow moment.</span></SectionTitle>
+  <div className="abbs-ambient" style={{'--scene-image':`url("${current.image}")`}}>
+   <div className="ambient-photo" key={current.image} style={{backgroundImage:`url("${current.image}")`}}/>
+   <div className="ambient-shade"/>
+   <div className="ambient-grain"/>
+   <div className="ambient-stars" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
+   <div className="ambient-moon" aria-hidden="true"/>
+   <div className="ambient-content">
+    <div className="ambient-topline"><span><i className="ambient-live-dot"/> ABBS’ QUIET SPACE</span><span>HOBART · {localTime}</span></div>
+    <div className="ambient-center"><span className="ambient-small-label">TAKE A BREATH · YOU’RE RIGHT ON TIME</span><h3>Slow down<span>.</span><br/>Stay a while.</h3><p>{current.place}</p><div className="ambient-controls"><button type="button" onClick={next}>Change scenery <span>↗</span></button><button type="button" className={auto?'ambient-auto active':'ambient-auto'} onClick={()=>setAuto(v=>!v)}><i/>{auto?'Auto changing':'Auto paused'}</button></div></div>
+    <div className="ambient-bottom"><div><span className="ambient-scene-index">0{scene+1} / 0{scenes.length}</span><strong>{current.name}</strong></div><div className="ambient-progress">{scenes.map((s,i)=><button type="button" aria-label={`Show ${s.name}`} className={i===scene?'active':''} onClick={()=>setScene(i)} key={s.name}/>)}</div><span className="ambient-caption">A LITTLE ESCAPE, RIGHT HERE.</span></div>
+   </div>
+  </div>
+  <p className="ambient-footnote">A small, original nature lounge — no embeds, no external player. Let the scenery drift, or choose a view yourself.</p>
+ </section>;
 }
 function AdSlot({placement='site'}){const enabled=import.meta.env.VITE_ADSENSE_ENABLED==='true';const client=import.meta.env.VITE_ADSENSE_CLIENT;const slot=placement==='game'?(import.meta.env.VITE_ADSENSE_SLOT_GAME||import.meta.env.VITE_ADSENSE_SLOT): (import.meta.env.VITE_ADSENSE_SLOT_SITE||import.meta.env.VITE_ADSENSE_SLOT);
  useEffect(()=>{if(!enabled||!client?.startsWith('ca-pub-')||client.includes('REPLACE')||!slot||slot.includes('REPLACE'))return;const src=`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(client)}`;let script=document.querySelector(`script[src="${src}"]`);if(!script){script=document.createElement('script');script.async=true;script.crossOrigin='anonymous';script.src=src;document.head.appendChild(script);}const push=()=>{try{window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.push({});}catch(err){console.warn('AdSense slot not ready:',err);}};if(script.dataset.loaded==='true')push();else script.addEventListener('load',()=>{script.dataset.loaded='true';push();},{once:true});},[enabled,client,slot]);
