@@ -143,7 +143,7 @@ function Music(){
  const filteredScenes=scenes.map((item,i)=>({item,i})).filter(x=>visualFilter==='all'||x.item.kind===visualFilter);const current=scenes[scene];const next=()=>{const p=filteredScenes.findIndex(x=>x.i===scene);setScene(filteredScenes[(p+1)%filteredScenes.length]?.i??0);};
  const localTime=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Hobart',hour:'2-digit',minute:'2-digit',hour12:true}).format(time);
  const radioRef=useRef(null);
- const [radioCategory,setRadioCategory]=useState('all');
+ const [radioCategory,setRadioCategory]=useState('focus');
  const [radioSearch,setRadioSearch]=useState('');
  const [radioResults,setRadioResults]=useState([]);
  const [radioLoading,setRadioLoading]=useState(false);
@@ -158,7 +158,7 @@ function Music(){
   {name:'SomaFM · Groove Salad',country:'Global · Downtempo / Chill',category:'peace',url:'https://ice1.somafm.com/groovesalad-128-mp3',homepage:'https://somafm.com/groovesalad/'},
   {name:'Radio Paradise · Mellow Mix',country:'Global · Mellow / Eclectic',category:'sad',url:'https://stream.radioparadise.com/mellow-320',homepage:'https://radioparadise.com/'}
  ];
- const radioFilters=[{id:'focus',label:'STUDY · WORK FOCUS',tag:'focus'},{id:'nepali',label:'NEPALI INSTRUMENTAL',tag:'nepali'},{id:'anime',label:'ANIME · SAD',tag:'anime'},{id:'peace',label:'PEACE · FLUTE',tag:'flute'},{id:'guitar',label:'PEACEFUL GUITAR',tag:'guitar'},{id:'all',label:'ALL LIVE MUSIC',tag:''}];
+ const radioFilters=[{id:'focus',label:'STUDY · WORK FOCUS',tag:'focus'},{id:'nepali',label:'NEPALI INSTRUMENTAL',tag:'nepali'},{id:'anime',label:'ANIME · SAD',tag:'anime'},{id:'peace',label:'PEACE · FLUTE',tag:'flute'},{id:'guitar',label:'PEACEFUL GUITAR',tag:'guitar'}];
  const visibleCurated=[];
  useEffect(()=>{
   let alive=true;const controller=new AbortController();
