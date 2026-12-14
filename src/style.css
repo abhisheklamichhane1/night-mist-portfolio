@@ -463,3 +463,57 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
 @keyframes ambient-scene-arrive{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
 @media(max-width:650px){.ambient-filter{gap:5px;margin-bottom:16px}.ambient-filter button{padding:7px 9px;font-size:7px;letter-spacing:.7px}}
 @media(prefers-reduced-motion:reduce){.ambient-photo{animation:none;transition:none}.ambient-filter button{transition:none}}
+
+
+/* ABBS Radio Station — custom free live radio console */
+.abbs-radio-station{position:relative;margin:34px 0 0;padding:clamp(22px,4vw,42px);overflow:hidden;border:1px solid rgba(203,181,231,.22);border-radius:16px;background:radial-gradient(ellipse at 92% 0%,rgba(125,89,160,.2),transparent 38%),linear-gradient(145deg,#171622,#10131c 70%,#191725);color:#f5f0fa;box-shadow:0 24px 75px rgba(0,0,0,.24)}
+.radio-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:25px}
+.radio-kicker{font:9px var(--mono);letter-spacing:1.8px;color:#cbb3e7}
+.radio-heading h3{margin:12px 0 8px;font:500 clamp(34px,5vw,58px)/1 var(--display);letter-spacing:-2.5px;color:#fff}
+.radio-heading h3 em{font-style:normal;color:#c8a6e8}
+.radio-heading p{max-width:560px;margin:0;color:#bdb7c8;font-size:12px;line-height:1.7}
+.radio-live-mark{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(211,170,204,.28);border-radius:30px;color:#e5c7d9;font:8px var(--mono);letter-spacing:1px;white-space:nowrap}
+.radio-live-mark i{width:7px;height:7px;border-radius:50%;background:#ee8eae;box-shadow:0 0 12px #ee8eae;animation:ambient-pulse 2s infinite}
+.radio-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.radio-filters button{padding:10px 13px;border:1px solid rgba(255,255,255,.15);border-radius:4px;background:rgba(255,255,255,.035);color:#c8c1d2;font:8px var(--mono);letter-spacing:.75px;cursor:pointer;transition:.2s}
+.radio-filters button:hover,.radio-filters button.active{border-color:#c7a9e9;background:rgba(174,139,208,.17);color:#fff}
+.radio-search{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:0 14px;border:1px solid rgba(255,255,255,.15);border-radius:5px;background:rgba(255,255,255,.045);color:#c7a9e9}
+.radio-search>span{font-size:22px}
+.radio-search input{flex:1;min-width:0;padding:14px 0;border:0;outline:0;background:transparent;color:#fff;font:11px var(--font)}
+.radio-search input::placeholder{color:#8f899c}
+.radio-search small{font:7px var(--mono);letter-spacing:1px;color:#92899e}
+.radio-player{display:flex;align-items:center;gap:17px;padding:16px;border:1px solid rgba(207,178,235,.3);border-radius:8px;background:linear-gradient(110deg,rgba(120,83,150,.2),rgba(255,255,255,.035));}
+.radio-disc{display:grid;place-items:center;flex:0 0 55px;width:55px;height:55px;border:1px solid rgba(222,199,242,.4);border-radius:50%;background:radial-gradient(circle,#282033 0 25%,#b79acb 26% 28%,#191623 30% 100%);box-shadow:0 0 24px rgba(190,149,222,.18);color:#f3e6ff;font-size:22px}
+.radio-now{display:grid;gap:5px;flex:1;min-width:0}
+.radio-now small{font:7px var(--mono);letter-spacing:1.4px;color:#c7a9e9}
+.radio-now strong{overflow:hidden;color:#fff;font:500 16px var(--display);text-overflow:ellipsis;white-space:nowrap}
+.radio-now>span{overflow:hidden;color:#a9a2b5;font:9px var(--mono);text-overflow:ellipsis;white-space:nowrap}
+.radio-play-button{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid #d4b9ed;border-radius:50%;background:#c7a9e9;color:#21182c;font-size:15px;cursor:pointer;transition:transform .2s,filter .2s}
+.radio-play-button:hover:not(:disabled){transform:scale(1.06);filter:brightness(1.1)}
+.radio-play-button:disabled{opacity:.35;cursor:not-allowed}
+.radio-volume{display:flex;align-items:center;gap:8px;color:#a9a2b5;font:7px var(--mono);letter-spacing:1px}
+.radio-volume input{width:75px;accent-color:#c7a9e9}
+.radio-status{margin:12px 0;color:#f1b5c5;font:9px/1.6 var(--mono)}
+.radio-list-head{display:flex;justify-content:space-between;gap:10px;margin:25px 0 10px;color:#e8dff0;font:8px var(--mono);letter-spacing:1.2px}
+.radio-list-head small{color:#958ca2}
+.radio-station-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.radio-station-card{display:flex;align-items:center;gap:12px;min-width:0;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:5px;background:rgba(255,255,255,.025);color:#fff;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.radio-station-card:hover,.radio-station-card.selected{border-color:rgba(199,169,233,.62);background:rgba(160,121,194,.12);transform:translateY(-1px)}
+.radio-station-number{color:#9c8bab;font:8px var(--mono)}
+.radio-station-info{display:grid;gap:5px;flex:1;min-width:0}
+.radio-station-info strong{overflow:hidden;font:500 12px var(--display);text-overflow:ellipsis;white-space:nowrap}
+.radio-station-info small{overflow:hidden;color:#9d96a9;font:7px var(--mono);text-overflow:ellipsis;white-space:nowrap}
+.radio-station-play{color:#d9c1ed;font-size:11px}
+.radio-empty{padding:20px;border:1px dashed rgba(255,255,255,.16);color:#aaa2b5;text-align:center;font-size:11px}
+.radio-disclaimer{margin:16px 0 0;color:#888194;font:8px/1.7 var(--mono)}
+/* Make the Hobart clock a prominent feature in the lounge */
+.ambient-clock{min-width:260px;gap:17px;padding:13px 19px 13px 13px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.28),0 0 28px rgba(214,190,238,.08),inset 0 1px rgba(255,255,255,.1)}
+.ambient-clock-face{flex-basis:66px;width:66px;height:66px;border-width:1.5px;box-shadow:0 0 25px rgba(226,215,173,.2),inset 0 0 15px rgba(255,255,255,.1)}
+.ambient-clock-face:before{inset:7px}
+.clock-hour{height:15px}.clock-minute{height:23px}.clock-second{height:25px}
+.ambient-clock-copy{gap:4px}
+.ambient-clock-copy small{font-size:8px;letter-spacing:1.8px}
+.ambient-clock-copy strong{font-size:clamp(25px,3vw,34px);letter-spacing:-.5px}
+.ambient-clock-copy em{font-size:8px;letter-spacing:1.1px}
+@media(max-width:720px){.radio-heading{display:block}.radio-live-mark{width:fit-content;margin-top:16px}.radio-station-grid{grid-template-columns:1fr}.radio-player{gap:10px;flex-wrap:wrap}.radio-disc{flex-basis:45px;width:45px;height:45px}.radio-now{min-width:calc(100% - 75px)}.radio-play-button{margin-left:auto}.radio-volume{margin-left:auto}.ambient-clock{min-width:220px;padding:10px 13px 10px 10px;gap:12px}.ambient-clock-face{flex-basis:54px;width:54px;height:54px}.clock-hour{height:12px}.clock-minute{height:18px}.clock-second{height:20px}.ambient-clock-copy strong{font-size:25px}}
+@media(max-width:420px){.abbs-radio-station{padding:18px 14px}.radio-filters button{padding:8px 9px;font-size:7px}.radio-search small{display:none}.ambient-clock{min-width:0;padding:8px 10px;gap:9px}.ambient-clock-face{flex-basis:45px;width:45px;height:45px}.ambient-clock-copy strong{font-size:21px}.ambient-clock-copy small,.ambient-clock-copy em{font-size:6px}}
