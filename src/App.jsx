@@ -106,7 +106,7 @@ function Music(){
  const [youtubeId,setYoutubeId]=useState('');
  const [youtubeMode,setYoutubeMode]=useState('listen');
  const [youtubeError,setYoutubeError]=useState('');
- function parseYouTubeId(value){try{const url=new URL(value.trim().match(/^https?:\\/\\//i)?value.trim():'https://'+value.trim());let id='';if(url.hostname==='youtu.be'||url.hostname.endsWith('.youtu.be'))id=url.pathname.split('/').filter(Boolean)[0]||'';else if(url.hostname.includes('youtube.com')){if(url.pathname==='/watch')id=url.searchParams.get('v')||'';else if(/^\\/(shorts|embed|live)\\//.test(url.pathname))id=url.pathname.split('/')[2]||'';}return /^[A-Za-z0-9_-]{11}$/.test(id)?id:'';}catch{return '';}}
+ function parseYouTubeId(value){try{const url=new URL(value.trim().match(/^https?:\/\//i)?value.trim():'https://'+value.trim());let id='';if(url.hostname==='youtu.be'||url.hostname.endsWith('.youtu.be'))id=url.pathname.split('/').filter(Boolean)[0]||'';else if(url.hostname.includes('youtube.com')){if(url.pathname==='/watch')id=url.searchParams.get('v')||'';else if(/^\/(shorts|embed|live)\//.test(url.pathname))id=url.pathname.split('/')[2]||'';}return /^[A-Za-z0-9_-]{11}$/.test(id)?id:'';}catch{return '';}}
  function loadYouTube(e){e.preventDefault();const id=parseYouTubeId(youtubeInput);if(!id){setYoutubeError('Please enter a valid YouTube video, Shorts, live or youtu.be link.');return;}setYoutubeId(id);setYoutubeError('');setMusicView('ambient');}
 
  const [selected,setSelected]=useState('lofi');
