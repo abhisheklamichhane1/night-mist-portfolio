@@ -94,7 +94,7 @@ function Music(){
  useEffect(()=>{const audio=audioRef.current;if(audio?.master&&audio.context){try{audio.master.gain.setTargetAtTime(volume,audio.context.currentTime,.08);}catch(e){}}},[volume]);
  const stopFlute=()=>{if(melodyTimer.current){clearTimeout(melodyTimer.current);melodyTimer.current=null;}const audio=audioRef.current;audioRef.current=null;if(audio){try{audio.context.close();}catch(e){}}setIsPlaying(false);};
  const startFlute=()=>{
-  if(audioRef.current){stopFlute();setAudioMessage('');return;}
+  if(audioRef.current){const existing=audioRef.current;if(isPlaying){stopFlute();setAudioMessage('');}else{existing.context.resume().then(()=>{if(audioRef.current===existing&&existing.context.state==='running'){setIsPlaying(true);setAudioMessage('');existing.play?.();}}).catch(error=>{setAudioMessage('Tap Play again to resume audio.');console.warn('Audio resume failed',error);});}return;}
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
   if(!AudioCtx){setAudioMessage('This browser does not support Web Audio. Try the latest Safari or Chrome.');return;}
   try{
@@ -120,7 +120,7 @@ function Music(){
      osc.start(now);harmonic.start(now);vibrato.start(now);osc.stop(now+1.31);harmonic.stop(now+1.31);vibrato.stop(now+1.31);
      index++;melodyTimer.current=setTimeout(playNote,790);
     };
-    playNote();
+    audioRef.current.play=playNote;playNote();
    }).catch(error=>{if(audioRef.current?.context===context){setIsPlaying(false);setAudioMessage('Could not start audio. Tap Play again, and check your device volume.');console.warn('Audio start failed',error);}});
   }catch(error){setAudioMessage('Audio could not start in this browser. Please try the latest Safari or Chrome.');console.warn('Web Audio unavailable',error);}
  };
