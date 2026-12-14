@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import emailjs from '@emailjs/browser';
 import StickmanStory from './StickmanStory';
 
 const A='/assets/images/';
@@ -51,9 +50,9 @@ function SectionTitle({eyebrow,children}){return <div className="section-heading
 
 function LocalClock(){
  const [now,setNow]=useState(()=>new Date());
- useEffect(()=>{const id=setInterval(()=>setNow(new Date()),1000);return()=>clearInterval(id);},[]);
+ useEffect(()=>{const id=setInterval(()=>setNow(new Date()),60000);return()=>clearInterval(id);},[]);
  const date=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Hobart',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
- const time=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Hobart',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
+ const time=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Hobart',hour:'2-digit',minute:'2-digit',hour12:true}).format(now);
  return <div className="local-clock" aria-label={`Tasmania local time: ${date}, ${time}`}><span className="clock-live-dot"/><span className="clock-place">HOBART · TASMANIA</span><strong>{time}</strong><small>{date}</small></div>;
 }
 
@@ -82,7 +81,7 @@ function SpaceImpact(){
  const canvasRef=useRef(null);const stateRef=useRef(null);const keys=useRef({});const raf=useRef(0);const last=useRef(0);const [running,setRunning]=useState(false);const [stats,setStats]=useState({score:0,level:1,lives:3,boss:false,bossHp:100});const [message,setMessage]=useState('READY FOR LAUNCH');const [best,setBest]=useState(()=>Number(localStorage.getItem('spaceImpactBest')||0));const bestRef=useRef(Number(localStorage.getItem('spaceImpactBest')||0));
  const reset=()=>{stateRef.current={player:{x:150,y:270,w:34,h:24,hp:3,inv:0},bullets:[],enemyShots:[],enemies:[],particles:[],stars:Array.from({length:110},()=>({x:Math.random()*960,y:Math.random()*540,z:.4+Math.random()*2})),score:0,level:1,nextSectorScore:140,frame:0,spawn:0,boss:null,fire:0,over:false};setStats({score:0,level:1,lives:3,boss:false,bossHp:100});setMessage('SYSTEM ONLINE · DESTROY HOSTILES');setRunning(true);};
  useEffect(()=>{const down=e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','f','F'].includes(e.key)){e.preventDefault();keys.current[e.key==='f'||e.key==='F'?' ':e.key]=true;}};const up=e=>{keys.current[e.key]=false;};window.addEventListener('keydown',down);window.addEventListener('keyup',up);return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);};},[]);
- useEffect(()=>{const canvas=canvasRef.current;if(!canvas)return;const ctx=canvas.getContext('2d');let alive=true;
+ useEffect(()=>{const canvas=canvasRef.current;if(!canvas)return;const ctx=canvas.getContext('2d',{alpha:false});let alive=true;
  const drawShip=(x,y)=>{ctx.save();ctx.translate(x,y);ctx.shadowBlur=18;ctx.shadowColor='#a78bfa';ctx.fillStyle='#c9b8ff';ctx.beginPath();ctx.moveTo(23,0);ctx.lineTo(-17,-14);ctx.lineTo(-10,0);ctx.lineTo(-17,14);ctx.closePath();ctx.fill();ctx.shadowColor='#d5ff63';ctx.fillStyle='#d5ff63';ctx.fillRect(-18,-3,9,6);ctx.restore();};
  const loop=(t)=>{if(!alive)return;const dt=Math.min((t-last.current||16)/16.67,2);last.current=t;const g=stateRef.current;ctx.clearRect(0,0,960,540);const bg=ctx.createLinearGradient(0,0,960,540);bg.addColorStop(0,'#080914');bg.addColorStop(.55,'#111027');bg.addColorStop(1,'#09090f');ctx.fillStyle=bg;ctx.fillRect(0,0,960,540);
  if(g){g.frame+=dt;g.stars.forEach(st=>{st.x-=st.z*dt*1.4;if(st.x<0){st.x=960;st.y=Math.random()*540;}ctx.fillStyle=`rgba(205,213,255,${.22+st.z*.22})`;ctx.fillRect(st.x,st.y,st.z*1.6,st.z*1.6);});
@@ -136,7 +135,7 @@ function Music(){
  const audioRef=useRef(null);const melodyTimer=useRef(null);const [isPlaying,setIsPlaying]=useState(false);const [volume,setVolume]=useState(.32);const [audioMessage,setAudioMessage]=useState('');
  useEffect(()=>{const sync=()=>setIsFullscreen(Boolean(document.fullscreenElement));document.addEventListener('fullscreenchange',sync);return()=>document.removeEventListener('fullscreenchange',sync);},[]);
  const toggleFullscreen=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen?.();setIsFullscreen(false);return;}const el=loungeRef.current;if(el?.requestFullscreen){await el.requestFullscreen();setIsFullscreen(true);}else{setIsFullscreen(v=>!v);}}catch(e){setIsFullscreen(v=>!v);}};
- useEffect(()=>{const clock=setInterval(()=>setTime(new Date()),1000);return()=>clearInterval(clock);},[]);
+ useEffect(()=>{const clock=setInterval(()=>setTime(new Date()),60000);return()=>clearInterval(clock);},[]);
  useEffect(()=>{if(!auto)return;const timer=setInterval(()=>setScene(v=>{const pool=scenes.map((item,i)=>({item,i})).filter(x=>visualFilter==='all'||x.item.kind===visualFilter);const p=pool.findIndex(x=>x.i===v);return pool[(p+1)%pool.length]?.i??v;}),13000);return()=>clearInterval(timer);},[auto,visualFilter]);
  useEffect(()=>{const audio=audioRef.current;if(audio?.master&&audio.context){try{audio.master.gain.setTargetAtTime(volume,audio.context.currentTime,.08);}catch(e){}}},[volume]);
  const stopFlute=()=>{if(melodyTimer.current){clearTimeout(melodyTimer.current);melodyTimer.current=null;}const audio=audioRef.current;audioRef.current=null;if(audio){try{audio.context.close();}catch(e){}}setIsPlaying(false);};
@@ -256,7 +255,7 @@ function AdSlot({placement='site'}){const client=import.meta.env.VITE_ADSENSE_CL
 }
 function Contact(){
  const formRef=useRef(null);const [status,setStatus]=useState('');const [sending,setSending]=useState(false);
- async function submit(e){e.preventDefault();setStatus('');const publicKey=import.meta.env.VITE_EMAILJS_PUBLIC_KEY;const serviceId=import.meta.env.VITE_EMAILJS_SERVICE_ID;const templateId=import.meta.env.VITE_EMAILJS_TEMPLATE_ID;if(!publicKey||!serviceId||!templateId){setStatus('Email service configuration is missing. Check your .env.local file.');return;}setSending(true);try{await emailjs.sendForm(serviceId,templateId,formRef.current,{publicKey});setStatus('Message sent successfully. Thanks for reaching out!');formRef.current.reset();}catch(err){console.error('EmailJS error:',err);const detail=typeof err?.text==='string'?err.text:(err?.message||'Unknown EmailJS error');setStatus(`EmailJS error${err?.status?` (${err.status})`:''}: ${detail}`);}finally{setSending(false);}}
+ async function submit(e){e.preventDefault();setStatus('');const publicKey=import.meta.env.VITE_EMAILJS_PUBLIC_KEY;const serviceId=import.meta.env.VITE_EMAILJS_SERVICE_ID;const templateId=import.meta.env.VITE_EMAILJS_TEMPLATE_ID;if(!publicKey||!serviceId||!templateId){setStatus('Email service configuration is missing. Check your .env.local file.');return;}setSending(true);try{const {default:emailjs}=await import('@emailjs/browser');await emailjs.sendForm(serviceId,templateId,formRef.current,{publicKey});setStatus('Message sent successfully. Thanks for reaching out!');formRef.current.reset();}catch(err){console.error('EmailJS error:',err);const detail=typeof err?.text==='string'?err.text:(err?.message||'Unknown EmailJS error');setStatus(`EmailJS error${err?.status?` (${err.status})`:''}: ${detail}`);}finally{setSending(false);}}
  return <section className="contact section-wrap section-pad" id="contact"><div className="contact-panel"><div className="contact-left"><p className="eyebrow">08 / HAVE A GOOD ONE IN MIND?</p><h2>Let’s make<br/><span>something matter.</span></h2><p>Have a role, a project or an interesting problem? I’d be glad to hear about it.</p><a className="button button-primary" href="mailto:lamichaneabhishek@gmail.com">Email me directly ↗</a><div className="contact-detail"><span>EMAIL</span><a href="mailto:lamichaneabhishek@gmail.com">lamichaneabhishek@gmail.com ↗</a></div></div><div className="contact-right"><span className="contact-orb">A<span>.</span></span><form className="contact-form" id="contact-form" ref={formRef} onSubmit={submit}><label>Your name<input name="name" type="text" placeholder="Your name" required/></label><label>Your email<input name="email" type="email" placeholder="you@example.com" required/></label><label>Phone (optional)<input name="phone" type="tel" placeholder="+61 ..."/></label><label>Message<textarea name="message" rows="4" placeholder="Tell me about your idea..." required/></label><button className="game-action" disabled={sending}>{sending?'Sending…':'Send message ↗'}</button><p className="form-status" role="status" aria-live="polite">{status}</p><p className="email-powered">Powered by EmailJS · no backend server required</p></form><div className="contact-detail"><span>ELSEWHERE</span><p><a href="https://www.linkedin.com/in/abhishek-lamichhane-3b73872a7/" target="_blank" rel="noreferrer">LinkedIn ↗</a> &nbsp; <a href="https://github.com/abhisheklamichhane1" target="_blank" rel="noreferrer">GitHub ↗</a></p></div></div></div></section>;
 }
 export default function App(){
