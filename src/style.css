@@ -795,3 +795,56 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
 .ending-note{color:#c8f0d8!important}
 @media(max-width:850px){.stick-timeline{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:620px){.stick-timeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.stick-timeline button{min-height:58px;padding:8px}.stick-timeline button span{font-size:8px}.stick-companion{align-items:flex-start}.companion-tag{display:none}.stick-quest-bar{gap:6px}.stick-quest-bar b{font-size:8px}.stick-quest-bar .quest-progress{margin-left:0;width:100%}.stick-story-v2 .stick-overlay p{max-height:34%;font-size:9px}.stick-ending-choice{display:grid;width:100%}.stick-ending-choice button{width:100%}}
+
+
+/* Mario-inspired platformer redesign: original artwork and characters */
+.stick-mario{padding:clamp(14px,2.5vw,28px);overflow:hidden;background:radial-gradient(ellipse at 5% 0%,rgba(117,102,199,.24),transparent 38%),linear-gradient(145deg,#10172b,#1c2742 58%,#163b40);border:1px solid rgba(200,185,255,.28);border-radius:16px;box-shadow:0 28px 80px rgba(0,0,0,.34);color:#f4f4ff}
+.mario-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.mario-eyebrow{font:800 9px var(--mono);letter-spacing:1.5px;color:#d7c5ff}
+.mario-header h3{margin:8px 0 4px;font-size:clamp(25px,4vw,38px);letter-spacing:-1.5px;color:#fff}
+.mario-header h3 em{color:#cbb5ff;font-style:normal}
+.mario-header p{margin:0;color:#b9c7d9;font-size:12px}
+.mario-stats{display:grid;gap:5px;min-width:145px;padding:12px 14px;border:1px solid rgba(210,197,255,.22);border-radius:9px;background:rgba(255,255,255,.055);font:10px var(--mono);color:#d8e1ef}
+.mario-stats b{color:#e1d2ff;font-size:11px}
+.mario-levels{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:19px 0 12px}
+.mario-levels button{min-width:0;min-height:62px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:8px;border:1px solid rgba(220,208,255,.17);border-radius:7px;background:rgba(255,255,255,.045);color:#c2cede;text-align:left;cursor:pointer;transition:.18s}
+.mario-levels button b{font:800 9px var(--mono);color:#cbb5ff}
+.mario-levels button span{font-size:9px;line-height:1.25;font-weight:750}
+.mario-levels button small{font:7px var(--mono);color:#8794aa}
+.mario-levels button.current{border-color:#cbb5ff;background:linear-gradient(145deg,rgba(169,137,230,.3),rgba(255,255,255,.07));box-shadow:0 0 22px rgba(177,146,236,.12);color:#fff}
+.mario-levels button.open{border-color:rgba(169,240,209,.3);color:#d8f6e6}
+.mario-levels button.open b{color:#a9f0d1}
+.mario-levels button:disabled{cursor:not-allowed;opacity:.6}
+.mario-story-card{padding:13px 16px;margin-bottom:12px;border-left:3px solid #cbb5ff;border-radius:0 8px 8px 0;background:linear-gradient(100deg,rgba(180,151,235,.13),rgba(255,255,255,.025))}
+.mario-story-card small{font:800 8px var(--mono);letter-spacing:1px;color:#d6c5ff}
+.mario-story-card h4{margin:6px 0;color:#fff;font-size:16px}
+.mario-story-card p{margin:0 0 8px;color:#c6d2e0;font-size:11px;line-height:1.7}
+.mario-story-card>b{font:800 8px var(--mono);letter-spacing:.5px;color:#bcebd0}
+.mario-cast{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.cast-title{margin-right:5px;color:#cdbdff;font:800 8px var(--mono);letter-spacing:1px}
+.mario-cast button{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(218,208,255,.16);border-radius:30px;background:rgba(255,255,255,.045);color:#d7deea;font:800 8px var(--mono);cursor:pointer}
+.mario-cast button.selected{border-color:#cbb5ff;background:rgba(173,144,227,.2);color:#fff}
+.mario-cast button i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 9px currentColor}
+.mario-stage{position:relative;overflow:hidden;border:1px solid rgba(207,190,255,.35);border-radius:10px;background:#1a2942;box-shadow:inset 0 0 40px rgba(0,0,0,.2)}
+.mario-stage canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;touch-action:pan-y}
+.mario-start-screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;background:linear-gradient(90deg,rgba(7,12,25,.91),rgba(12,18,34,.72),rgba(7,12,25,.91));backdrop-filter:blur(3px)}
+.mario-start-screen>span{color:#d8c4ff;font:800 9px var(--mono);letter-spacing:1.3px}
+.mario-start-screen h4{margin:10px 0;color:#fff;font-size:clamp(19px,3vw,30px)}
+.mario-start-screen p{max-width:620px;max-height:42%;overflow:auto;margin:0 0 15px;color:#d1dbea;font-size:11px;line-height:1.7}
+.mario-start-screen button{padding:12px 18px;border:1px solid #cbb5ff;border-radius:5px;background:linear-gradient(135deg,#8064bd,#55458b);color:white;font:800 10px var(--mono);letter-spacing:.7px;cursor:pointer;box-shadow:0 8px 24px rgba(95,70,160,.3)}
+.mario-start-screen button:hover{transform:translateY(-1px);filter:brightness(1.15)}
+.mario-dialogue{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center;margin-top:11px;padding:11px 14px;border:1px solid rgba(216,196,255,.19);border-radius:8px;background:rgba(255,255,255,.04)}
+.mario-dialogue>span{color:#d6c4ff;font:800 8px var(--mono);letter-spacing:1px}
+.mario-dialogue p{margin:0;color:#e3eaf4;font-size:11px;line-height:1.5}
+.mario-dialogue small{grid-column:2;color:#9caec4;font-size:9px}
+.mario-controls{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:12px;padding:12px 14px;border:1px solid rgba(218,204,255,.15);border-radius:8px;background:rgba(255,255,255,.035)}
+.mario-controls>div:first-child{display:grid;grid-template-columns:repeat(2,auto);gap:6px 16px}
+.mario-controls>div:first-child b{grid-column:1/-1;color:#d8c4ff;font:800 8px var(--mono);letter-spacing:1px}
+.mario-controls>div:first-child span{color:#c2cede;font:8px var(--mono)}
+.mario-touch{display:flex;gap:7px}
+.mario-touch button{min-width:43px;min-height:38px;padding:7px 10px;border:1px solid rgba(219,204,255,.28);border-radius:7px;background:rgba(174,147,226,.14);color:#fff;font:800 10px var(--mono);touch-action:none;user-select:none}
+.mario-touch button.jump{background:rgba(120,190,163,.2);border-color:rgba(169,240,209,.4)}
+.mario-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px;color:#9caac0;font:7px var(--mono);letter-spacing:.6px}
+.mario-footer b{color:#cbb5ff}
+@media(max-width:900px){.mario-levels{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.stick-mario{padding:12px;border-radius:10px}.mario-header{display:block}.mario-stats{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:12px}.mario-levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mario-levels button{min-height:52px}.mario-story-card p{font-size:10px}.mario-cast{gap:5px}.cast-title{width:100%}.mario-cast button{font-size:7px;padding:6px}.mario-stage canvas{min-height:190px;object-fit:cover}.mario-dialogue{grid-template-columns:1fr}.mario-dialogue small{grid-column:1}.mario-controls{display:block}.mario-controls>div:first-child{grid-template-columns:1fr 1fr;margin-bottom:12px}.mario-touch{justify-content:space-between}.mario-touch button{flex:1}.mario-footer{font-size:6px}}
