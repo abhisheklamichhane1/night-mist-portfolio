@@ -153,8 +153,8 @@ function Music(){
   {name:'SomaFM · Groove Salad',country:'Global · Downtempo / Chill',category:'peace',url:'https://ice1.somafm.com/groovesalad-128-mp3',homepage:'https://somafm.com/groovesalad/'},
   {name:'Radio Paradise · Mellow Mix',country:'Global · Mellow / Eclectic',category:'sad',url:'https://stream.radioparadise.com/mellow-320',homepage:'https://radioparadise.com/'}
  ];
- const radioFilters=[{id:'all',label:'ALL STATIONS',tag:''},{id:'peace',label:'PEACE · FLUTE',tag:'ambient'},{id:'anime',label:'ANIME · SAD',tag:'anime'},{id:'nepali',label:'NEPALI INSTRUMENTS',tag:'nepali'},{id:'instrumental',label:'INSTRUMENTAL',tag:'instrumental'}];
- const visibleCurated=curatedStations.filter(st=>radioCategory==='all'||(radioCategory==='peace'&&st.category==='peace')||(radioCategory==='sad'&&st.category==='sad'));
+ const radioFilters=[{id:'all',label:'ALL MUSIC',tag:''},{id:'peace',label:'PEACE · FLUTE',tag:'ambient'},{id:'anime',label:'ANIME · SAD',tag:'anime'},{id:'nepali',label:'NEPALI INSTRUMENTS',tag:'nepali'},{id:'instrumental',label:'INSTRUMENTAL',tag:'instrumental'},{id:'focus',label:'STUDY · WORK FOCUS',tag:'focus'}];
+ const visibleCurated=curatedStations.filter(st=>radioCategory==='all'||(radioCategory==='peace'&&st.category==='peace')||(radioCategory==='anime'&&st.category==='sad')||(radioCategory==='focus'&&st.category==='peace')||(radioCategory==='instrumental'&&st.category==='peace'));
  useEffect(()=>{
   let alive=true;const controller=new AbortController();
   const load=async()=>{setRadioLoading(true);setRadioError('');try{
@@ -162,8 +162,11 @@ function Music(){
    const query=radioSearch.trim();
    const params=new URLSearchParams({limit:'45',hidebroken:'true',order:'clickcount',reverse:'true'});
    if(query)params.set('name',query);
+   else if(radioCategory==='nepali')params.set('country','Nepal');
+   else if(radioCategory==='anime')params.set('tag','anime');
+   else if(radioCategory==='focus')params.set('tag','focus');
+   else if(radioCategory==='instrumental')params.set('tag','instrumental');
    else if(filter.tag)params.set('tag',filter.tag);
-   if(radioCategory==='nepali'&&!query)params.set('country','Nepal');
    const response=await fetch('https://de1.api.radio-browser.info/json/stations/search?'+params.toString(),{signal:controller.signal,headers:{'User-Agent':'AbbsQuietSpace/1.0'}});
    if(!response.ok)throw new Error('Radio directory is temporarily unavailable.');
    const data=await response.json();
@@ -188,27 +191,18 @@ function Music(){
     <div className="ambient-center"><div className="ambient-filter" role="group" aria-label="Choose visual type">{[{id:"all",label:"ALL WORLDS"},{id:"photo",label:"NATURE"},{id:"video",label:"VIDEOS"},{id:"anime",label:"ANIME"},{id:"ai",label:"AI ART"}].map(f=><button type="button" key={f.id} className={visualFilter===f.id?"active":""} onClick={()=>{setVisualFilter(f.id);const first=scenes.findIndex(x=>f.id==="all"||x.kind===f.id);setScene(first<0?0:first);}}>{f.label}</button>)}</div><span className="ambient-small-label">TAKE A BREATH · YOU’RE RIGHT ON TIME</span><h3>Slow down<span>.</span><br/>Stay a while.</h3><p>{current.place}</p>
      <div className="ambient-controls"><button type="button" onClick={next}>Change scenery <span>↗</span></button><button type="button" className={auto?'ambient-auto active':'ambient-auto'} onClick={()=>setAuto(v=>!v)}><i/>{auto?'Auto changing':'Auto paused'}</button></div>
      <div className="ambient-audio"><button type="button" className={isPlaying?'ambient-audio-toggle playing':'ambient-audio-toggle'} onClick={startFlute}><span className="audio-symbol">{isPlaying?'Ⅱ':'♫'}</span>{isPlaying?'Pause original flute':'Play original flute'}</button><label className="ambient-volume"><span>VOLUME</span><input aria-label="Flute volume" type="range" min="0" max=".7" step=".01" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></label><span className="ambient-audio-note">ORIGINAL · INSTRUMENTAL · NO VOCALS</span>{audioMessage&&<span className="ambient-audio-message" role="status">{audioMessage}</span>}</div>
+     <div className="ambient-radio">
+      <div className="ambient-radio-top"><span><i/> LIVE RADIO · FREE STREAMS</span><label className="ambient-radio-search"><input value={radioSearch} onChange={e=>setRadioSearch(e.target.value)} placeholder="Search stations…" aria-label="Search radio stations"/><small>⌕</small></label></div>
+      <div className="ambient-radio-filters" role="group" aria-label="Music categories">{radioFilters.map(f=><button type="button" key={f.id} className={radioCategory===f.id?'active':''} onClick={()=>setRadioCategory(f.id)}>{f.label}</button>)}</div>
+      <div className="ambient-radio-now"><span className="ambient-radio-equalizer">{radioPlaying?'♫':'♪'}</span><span className="ambient-radio-track"><small>{radioPlaying?'NOW PLAYING':'SELECT A LIVE STATION'}</small><strong>{radioStation?.name||'Choose your sound'}</strong></span><button type="button" className="ambient-radio-play" onClick={toggleRadio} disabled={!radioStation}>{radioPlaying?'Ⅱ':'▶'}</button><label><small>VOL</small><input type="range" min="0" max="1" step=".01" value={radioVolume} onChange={e=>changeRadioVolume(Number(e.target.value))} aria-label="Radio volume"/></label><audio ref={radioRef} preload="none" onEnded={()=>setRadioPlaying(false)} onPause={()=>setRadioPlaying(false)} onPlay={()=>setRadioPlaying(true)} onError={()=>{if(radioStation)setRadioError('Stream unavailable. Choose another station.');}}/></div>
+      <div className="ambient-radio-stations">{radioItems.slice(0,8).map((st,i)=><button type="button" className={radioStation?.url===st.url?'active':''} key={st.url} onClick={()=>playRadio(st)} title={st.country||st.name}><span>{String(i+1).padStart(2,'0')}</span><strong>{st.name}</strong><i>{radioStation?.url===st.url&&radioPlaying?'Ⅱ':'▶'}</i></button>)}</div>
+      {radioLoading&&<small className="ambient-radio-hint">FINDING STATIONS…</small>}{radioError&&<small className="ambient-radio-error" role="status">{radioError}</small>}
+     </div>
     </div>
     <div className="ambient-bottom"><div><span className="ambient-scene-index">{String(scene+1).padStart(2,"0")} / {String(scenes.length).padStart(2,"0")} · {current.kind.toUpperCase()}</span><strong>{current.name}</strong></div><div className="ambient-progress">{scenes.map((s,i)=><button type="button" aria-label={`Show ${s.name}`} className={i===scene?'active':''} onClick={()=>setScene(i)} key={s.name}/>)}</div><span className="ambient-caption">A LITTLE ESCAPE, RIGHT HERE.</span></div>
    </div>
   </div>
-  <section className="abbs-radio-station" aria-label="Free live radio station">
-   <div className="radio-heading"><div><span className="radio-kicker">ABBS RADIO · FREE LIVE STREAMS</span><h3>Your own <em>airwaves.</em></h3><p>Explore peaceful flute and ambient sounds, anime-inspired and emotional stations, Nepali instrumentals and more.</p></div><div className="radio-live-mark"><i/> LIVE RADIO</div></div>
-   <div className="radio-filters" role="group" aria-label="Filter radio stations">{radioFilters.map(f=><button type="button" key={f.id} className={radioCategory===f.id?'active':''} onClick={()=>setRadioCategory(f.id)}>{f.label}</button>)}</div>
-   <label className="radio-search"><span>⌕</span><input value={radioSearch} onChange={e=>setRadioSearch(e.target.value)} placeholder="Search free stations, artists or genres…" aria-label="Search radio stations"/><small>FREE DIRECTORY</small></label>
-   <div className="radio-player">
-    <div className="radio-disc" aria-hidden="true"><span>♫</span></div><div className="radio-now"><small>NOW TUNING IN</small><strong>{radioStation?.name||'Choose a station to begin'}</strong><span>{radioStation?.country||'Live internet radio · no account required'}</span></div>
-    <button type="button" className="radio-play-button" onClick={toggleRadio} disabled={!radioStation} aria-label={radioPlaying?'Pause radio':'Play radio'}>{radioPlaying?'Ⅱ':'▶'}</button>
-    <label className="radio-volume"><span>VOL</span><input type="range" min="0" max="1" step=".01" value={radioVolume} onChange={e=>changeRadioVolume(Number(e.target.value))} aria-label="Radio volume"/></label>
-    <audio ref={radioRef} preload="none" onEnded={()=>setRadioPlaying(false)} onPause={()=>setRadioPlaying(false)} onPlay={()=>setRadioPlaying(true)} onError={()=>{if(radioStation)setRadioError('Stream unavailable at the moment. Try another station.');}}/>
-   </div>
-   {radioError&&<p className="radio-status" role="status">{radioError}</p>}
-   <div className="radio-list-head"><span>AVAILABLE STATIONS</span><small>{radioLoading?'SEARCHING…':radioItems.length+' STATIONS FOUND'}</small></div>
-   <div className="radio-station-grid">{radioItems.slice(0,30).map((st,i)=><button type="button" className={'radio-station-card'+(radioStation?.url===st.url?' selected':'')} key={st.url} onClick={()=>playRadio(st)}><span className="radio-station-number">{String(i+1).padStart(2,'0')}</span><span className="radio-station-info"><strong>{st.name}</strong><small>{st.country||'Internet radio'}</small></span><span className="radio-station-play">{radioStation?.url===st.url&&radioPlaying?'Ⅱ':'▶'}</span></button>)}</div>
-   {!radioLoading&&!radioItems.length&&<p className="radio-empty">No matching streams appeared. Try another filter or search term.</p>}
-   <p className="radio-disclaimer">Streams are provided by independent broadcasters and the community Radio Browser directory. Availability, content and playback depend on each station; stations may change or go offline.</p>
-  </section>
-  <p className="ambient-footnote">Your own free live-radio lounge. Some streams may pause when the browser or device goes into the background.</p>
+  <p className="ambient-footnote">Choose a live station or play the original flute. Free streams are provided by independent broadcasters and may occasionally be unavailable.</p>
  </section>;
 }
 function AdSlot({placement='site'}){const enabled=import.meta.env.VITE_ADSENSE_ENABLED==='true';const client=import.meta.env.VITE_ADSENSE_CLIENT;const slot=placement==='game'?(import.meta.env.VITE_ADSENSE_SLOT_GAME||import.meta.env.VITE_ADSENSE_SLOT): (import.meta.env.VITE_ADSENSE_SLOT_SITE||import.meta.env.VITE_ADSENSE_SLOT);
