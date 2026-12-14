@@ -79,18 +79,22 @@ function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).ma
 function makePuzzle(){const board=[1,2,3,4,5,6,7,8,0];let empty=8,previous=-1;for(let n=0;n<160;n++){const options=[empty-3,empty+3,...(empty%3? [empty-1]:[]),...(empty%3!==2?[empty+1]:[])].filter(i=>i>=0&&i<9&&i!==previous);const pick=options[Math.floor(Math.random()*options.length)];[board[empty],board[pick]]=[board[pick],board[empty]];previous=empty;empty=pick;}return board;}
 function Music(){
  const scenes=[
-  {name:'Misty mountains',place:'Somewhere in the highlands',image:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=88'},
-  {name:'Quiet lake',place:'A little space to breathe',image:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2200&q=88'},
-  {name:'Forest rain',place:'Let the noise fade away',image:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=88'},
-  {name:'Ocean dusk',place:'Slow down with the tide',image:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=88'},
-  {name:'Evening sky',place:'A softer kind of night',image:'https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=2200&q=88'}
+  {name:'Misty mountains',place:'Somewhere in the highlands',kind:'photo',image:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Quiet lake',place:'A little space to breathe',kind:'photo',image:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Forest rain',place:'Let the noise fade away',kind:'photo',image:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Ocean dusk',place:'Slow down with the tide',kind:'photo',image:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Evening sky',place:'A softer kind of night',kind:'photo',image:'https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Rainforest drift',place:'Listen to the leaves breathe',kind:'video',image:'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2200&q=88',video:'https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4'},
+  {name:'Waterfall dream',place:'Let everything flow',kind:'video',image:'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2200&q=88',video:'https://videos.pexels.com/video-files/857195/857195-hd_1920_1080_25fps.mp4'},
+  {name:'Anime twilight',place:'A quiet world beyond the clouds',kind:'anime',image:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Dreamscape valley',place:'A world made of wonder',kind:'ai',image:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2200&q=88'}
  ];
- const [scene,setScene]=useState(0);const [auto,setAuto]=useState(true);const [time,setTime]=useState(()=>new Date());const loungeRef=useRef(null);const [isFullscreen,setIsFullscreen]=useState(false);
+ const [scene,setScene]=useState(0);const [auto,setAuto]=useState(true);const [visualFilter,setVisualFilter]=useState('all');const [time,setTime]=useState(()=>new Date());const loungeRef=useRef(null);const [isFullscreen,setIsFullscreen]=useState(false);
  const audioRef=useRef(null);const melodyTimer=useRef(null);const [isPlaying,setIsPlaying]=useState(false);const [volume,setVolume]=useState(.32);const [audioMessage,setAudioMessage]=useState('');
  useEffect(()=>{const sync=()=>setIsFullscreen(Boolean(document.fullscreenElement));document.addEventListener('fullscreenchange',sync);return()=>document.removeEventListener('fullscreenchange',sync);},[]);
  const toggleFullscreen=async()=>{try{if(!document.fullscreenElement){await loungeRef.current?.requestFullscreen?.();}else{await document.exitFullscreen?.();}}catch(e){console.warn('Fullscreen is unavailable in this browser.',e);}};
  useEffect(()=>{const clock=setInterval(()=>setTime(new Date()),1000);return()=>clearInterval(clock);},[]);
- useEffect(()=>{if(!auto)return;const timer=setInterval(()=>setScene(v=>(v+1)%scenes.length),18000);return()=>clearInterval(timer);},[auto]);
+ useEffect(()=>{if(!auto)return;const timer=setInterval(()=>setScene(v=>{const pool=scenes.map((item,i)=>({item,i})).filter(x=>visualFilter==='all'||x.item.kind===visualFilter);const p=pool.findIndex(x=>x.i===v);return pool[(p+1)%pool.length]?.i??v;}),18000);return()=>clearInterval(timer);},[auto,visualFilter]);
  useEffect(()=>{const audio=audioRef.current;if(audio?.master&&audio.context){try{audio.master.gain.setTargetAtTime(volume,audio.context.currentTime,.08);}catch(e){}}},[volume]);
  const stopFlute=()=>{if(melodyTimer.current){clearTimeout(melodyTimer.current);melodyTimer.current=null;}const audio=audioRef.current;audioRef.current=null;if(audio){try{audio.context.close();}catch(e){}}setIsPlaying(false);};
  const startFlute=()=>{
@@ -118,7 +122,7 @@ function Music(){
      vibrato.frequency.value=4.8;vibratoDepth.gain.value=3;vibrato.connect(vibratoDepth);vibratoDepth.connect(osc.frequency);
      osc.connect(tone);harmonic.connect(harmonicGain);harmonicGain.connect(tone);tone.connect(master);
      osc.start(now);harmonic.start(now);vibrato.start(now);osc.stop(now+1.31);harmonic.stop(now+1.31);vibrato.stop(now+1.31);
-     index++;melodyTimer.current=setTimeout(playNote,790);
+     index++;if(index%4===0&&auto){setScene(v=>{const pool=scenes.map((item,i)=>({item,i})).filter(x=>visualFilter==='all'||x.item.kind===visualFilter);const p=pool.findIndex(x=>x.i===v);return pool[(p+1)%pool.length]?.i??v;});}melodyTimer.current=setTimeout(playNote,790);
     };
     audioRef.current.play=playNote;playNote();
    }).catch(error=>{if(audioRef.current?.context===context){setIsPlaying(false);setAudioMessage('Could not start audio. Tap Play again, and check your device volume.');console.warn('Audio start failed',error);}});
@@ -129,20 +133,20 @@ function Music(){
   document.addEventListener('visibilitychange',onVisibility);
   return()=>{document.removeEventListener('visibilitychange',onVisibility);if(melodyTimer.current)clearTimeout(melodyTimer.current);const audio=audioRef.current;if(audio){audioRef.current=null;audio.context.close().catch(()=>{});}};
  },[]);
- const current=scenes[scene];const next=()=>setScene(v=>(v+1)%scenes.length);
+ const filteredScenes=scenes.map((item,i)=>({item,i})).filter(x=>visualFilter==='all'||x.item.kind===visualFilter);const current=scenes[scene];const next=()=>{const p=filteredScenes.findIndex(x=>x.i===scene);setScene(filteredScenes[(p+1)%filteredScenes.length]?.i??0);};
  const localTime=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Hobart',hour:'2-digit',minute:'2-digit',hour12:true}).format(time);
  return <section className="music-section section-wrap section-pad" id="music">
   <SectionTitle eyebrow="07 / A QUIETER CORNER">Find your <span className="muted">slow moment.</span></SectionTitle>
   <div ref={loungeRef} className="abbs-ambient" style={{'--scene-image':`url("${current.image}")`}}>
-   <div className="ambient-photo" key={current.image} style={{backgroundImage:`url("${current.image}")`}}/><div className="ambient-shade"/><div className="ambient-grain"/>
+   <div className="ambient-photo" key={current.image} style={{backgroundImage:`url("${current.image}")`}}/>{current.video&&<video className="ambient-video" key={current.video} autoPlay muted loop playsInline poster={current.image}><source src={current.video} type="video/mp4"/></video>}<div className="ambient-shade"/><div className="ambient-grain"/>
    <div className="ambient-stars" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><div className="ambient-moon" aria-hidden="true"/>
    <div className="ambient-content">
     <div className="ambient-topline"><span><i className="ambient-live-dot"/> ABBS’ QUIET SPACE</span><div className="ambient-top-actions"><div className="ambient-clock" aria-label={`Hobart local time ${localTime}`}><span className="ambient-clock-face" aria-hidden="true"><i className="clock-hand clock-hour"/><i className="clock-hand clock-minute"/><i className="clock-hand clock-second"/></span><span className="ambient-clock-copy"><small>LOCAL TIME · TAS</small><strong>{localTime}</strong><em>HOBART, AUSTRALIA</em></span></div><button type="button" className="ambient-fullscreen" onClick={toggleFullscreen} aria-label={isFullscreen?"Exit fullscreen":"Enter fullscreen"} title={isFullscreen?"Exit fullscreen":"Enter fullscreen"}>{isFullscreen?"↙":"⛶"} <span>{isFullscreen?"EXIT":"FULL SCREEN"}</span></button></div></div>
-    <div className="ambient-center"><span className="ambient-small-label">TAKE A BREATH · YOU’RE RIGHT ON TIME</span><h3>Slow down<span>.</span><br/>Stay a while.</h3><p>{current.place}</p>
+    <div className="ambient-center"><div className="ambient-filter" role="group" aria-label="Choose visual type">{[{id:"all",label:"ALL WORLDS"},{id:"photo",label:"NATURE"},{id:"video",label:"VIDEOS"},{id:"anime",label:"ANIME"},{id:"ai",label:"AI ART"}].map(f=><button type="button" key={f.id} className={visualFilter===f.id?"active":""} onClick={()=>{setVisualFilter(f.id);const first=scenes.findIndex(x=>f.id==="all"||x.kind===f.id);setScene(first<0?0:first);}}>{f.label}</button>)}</div><span className="ambient-small-label">TAKE A BREATH · YOU’RE RIGHT ON TIME</span><h3>Slow down<span>.</span><br/>Stay a while.</h3><p>{current.place}</p>
      <div className="ambient-controls"><button type="button" onClick={next}>Change scenery <span>↗</span></button><button type="button" className={auto?'ambient-auto active':'ambient-auto'} onClick={()=>setAuto(v=>!v)}><i/>{auto?'Auto changing':'Auto paused'}</button></div>
      <div className="ambient-audio"><button type="button" className={isPlaying?'ambient-audio-toggle playing':'ambient-audio-toggle'} onClick={startFlute}><span className="audio-symbol">{isPlaying?'Ⅱ':'♫'}</span>{isPlaying?'Pause original flute':'Play original flute'}</button><label className="ambient-volume"><span>VOLUME</span><input aria-label="Flute volume" type="range" min="0" max=".7" step=".01" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></label><span className="ambient-audio-note">ORIGINAL · INSTRUMENTAL · NO VOCALS</span>{audioMessage&&<span className="ambient-audio-message" role="status">{audioMessage}</span>}</div>
     </div>
-    <div className="ambient-bottom"><div><span className="ambient-scene-index">0{scene+1} / 0{scenes.length}</span><strong>{current.name}</strong></div><div className="ambient-progress">{scenes.map((s,i)=><button type="button" aria-label={`Show ${s.name}`} className={i===scene?'active':''} onClick={()=>setScene(i)} key={s.name}/>)}</div><span className="ambient-caption">A LITTLE ESCAPE, RIGHT HERE.</span></div>
+    <div className="ambient-bottom"><div><span className="ambient-scene-index">{String(scene+1).padStart(2,"0")} / {String(scenes.length).padStart(2,"0")} · {current.kind.toUpperCase()}</span><strong>{current.name}</strong></div><div className="ambient-progress">{scenes.map((s,i)=><button type="button" aria-label={`Show ${s.name}`} className={i===scene?'active':''} onClick={()=>setScene(i)} key={s.name}/>)}</div><span className="ambient-caption">A LITTLE ESCAPE, RIGHT HERE.</span></div>
    </div>
   </div>
   <p className="ambient-footnote">Original Japanese-inspired flute ambience. If iPhone pauses audio after switching apps or locking the screen, tap Play again to resume.</p>
