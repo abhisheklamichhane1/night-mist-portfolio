@@ -89,6 +89,11 @@ function Music(){
   {name:'Anime twilight',place:'A quiet world beyond the clouds',kind:'anime',image:'https://image.pollinations.ai/prompt/original%20anime-inspired%20cinematic%20landscape%2C%20quiet%20Japanese%20mountain%20village%20at%20blue%20hour%2C%20glowing%20lanterns%2C%20dreamy%20clouds%2C%20hand-painted%20background%20art%2C%20no%20characters%2C%20no%20text?width=1920&height=1080&seed=4102&nologo=true'},
   {name:'Skyline of dreams',place:'A painted world at the edge of night',kind:'anime',image:'https://image.pollinations.ai/prompt/original%20anime%20background%20art%20of%20a%20coastal%20train%20station%20at%20sunset%2C%20wildflowers%2C%20distant%20sea%2C%20cinematic%20soft%20light%2C%20no%20characters%2C%20no%20text?width=1920&height=1080&seed=4103&nologo=true'},
   {name:'Dreamscape valley',place:'A world made of wonder',kind:'ai',image:'https://image.pollinations.ai/prompt/surreal%20fantasy%20cinematic%20landscape%2C%20floating%20islands%20above%20a%20misty%20emerald%20valley%2C%20soft%20aurora%2C%20dreamlike%20atmosphere%2C%20high%20detail%2C%20no%20text?width=1920&height=1080&seed=5201&nologo=true'},
+  {name:'Moonlit Japanese garden',place:'A quiet place to let your thoughts wander',kind:'anime',image:'https://image.pollinations.ai/prompt/original%20anime%20inspired%20illustration%20of%20a%20moonlit%20Japanese%20garden%20with%20pond%20and%20lanterns%2C%20cinematic%20hand%20painted%20background%2C%20no%20characters%2C%20no%20text?width=1920&height=1080&seed=4104&nologo=true'},
+  {name:'Lavender mountain night',place:'Breathe slowly beneath a violet sky',kind:'ai',image:'https://image.pollinations.ai/prompt/dreamy%20cinematic%20fantasy%20landscape%20of%20lavender%20mountains%20under%20stars%20and%20aurora%2C%20soft%20mist%2C%20beautiful%20wide%20composition%2C%20no%20text?width=1920&height=1080&seed=5203&nologo=true'},
+  {name:'Golden alpine lake',place:'A little sunlight for the soul',kind:'photo',image:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Starlit ocean',place:'Let the waves carry the day away',kind:'photo',image:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Cloud sea sunrise',place:'A fresh beginning, one breath at a time',kind:'photo',image:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=88'},
   {name:'Celestial garden',place:'A universe blooming in silence',kind:'ai',image:'https://image.pollinations.ai/prompt/cinematic%20AI%20fantasy%20landscape%20of%20a%20glowing%20moonlit%20garden%2C%20bioluminescent%20flowers%2C%20silver%20water%2C%20ethereal%20mist%2C%20wide%20film%20composition%2C%20no%20text?width=1920&height=1080&seed=5202&nologo=true'}
  ];
  const [scene,setScene]=useState(0);const [auto,setAuto]=useState(true);const [visualFilter,setVisualFilter]=useState('all');const [time,setTime]=useState(()=>new Date());const loungeRef=useRef(null);const [isFullscreen,setIsFullscreen]=useState(false);
@@ -153,8 +158,8 @@ function Music(){
   {name:'SomaFM · Groove Salad',country:'Global · Downtempo / Chill',category:'peace',url:'https://ice1.somafm.com/groovesalad-128-mp3',homepage:'https://somafm.com/groovesalad/'},
   {name:'Radio Paradise · Mellow Mix',country:'Global · Mellow / Eclectic',category:'sad',url:'https://stream.radioparadise.com/mellow-320',homepage:'https://radioparadise.com/'}
  ];
- const radioFilters=[{id:'all',label:'ALL MUSIC',tag:''},{id:'peace',label:'PEACE · FLUTE',tag:'ambient'},{id:'anime',label:'ANIME · SAD',tag:'anime'},{id:'nepali',label:'NEPALI INSTRUMENTS',tag:'nepali'},{id:'instrumental',label:'INSTRUMENTAL',tag:'instrumental'},{id:'focus',label:'STUDY · WORK FOCUS',tag:'focus'}];
- const visibleCurated=curatedStations.filter(st=>radioCategory==='all'||(radioCategory==='peace'&&st.category==='peace')||(radioCategory==='anime'&&st.category==='sad')||(radioCategory==='focus'&&st.category==='peace')||(radioCategory==='instrumental'&&st.category==='peace'));
+ const radioFilters=[{id:'focus',label:'STUDY · WORK FOCUS',tag:'focus'},{id:'nepali',label:'NEPALI INSTRUMENTAL',tag:'nepali'},{id:'anime',label:'ANIME · SAD',tag:'anime'},{id:'peace',label:'PEACE · FLUTE',tag:'flute'},{id:'guitar',label:'PEACEFUL GUITAR',tag:'guitar'},{id:'all',label:'ALL LIVE MUSIC',tag:''}];
+ const visibleCurated=[];
  useEffect(()=>{
   let alive=true;const controller=new AbortController();
   const load=async()=>{setRadioLoading(true);setRadioError('');try{
@@ -162,15 +167,17 @@ function Music(){
    const query=radioSearch.trim();
    const params=new URLSearchParams({limit:'45',hidebroken:'true',order:'clickcount',reverse:'true'});
    if(query)params.set('name',query);
-   else if(radioCategory==='nepali')params.set('country','Nepal');
+   else if(radioCategory==='nepali'){params.set('tag','nepali');params.set('countrycode','NP');}
    else if(radioCategory==='anime')params.set('tag','anime');
    else if(radioCategory==='focus')params.set('tag','focus');
-   else if(radioCategory==='instrumental')params.set('tag','instrumental');
+   else if(radioCategory==='guitar')params.set('tag','guitar');
+   else if(radioCategory==='peace'){params.set('tag','flute');}
    else if(filter.tag)params.set('tag',filter.tag);
    const response=await fetch('https://de1.api.radio-browser.info/json/stations/search?'+params.toString(),{signal:controller.signal,headers:{'User-Agent':'AbbsQuietSpace/1.0'}});
    if(!response.ok)throw new Error('Radio directory is temporarily unavailable.');
    const data=await response.json();
-   if(alive)setRadioResults(data.filter(x=>x.url_resolved&&x.name).map(x=>({name:x.name,country:[x.country,x.tags].filter(Boolean).join(' · '),url:x.url_resolved,homepage:x.homepage||'',category:radioCategory})));
+   const clean=data.filter(x=>x.url_resolved&&x.name).map(x=>({name:x.name,country:[x.country,x.tags].filter(Boolean).join(' · '),url:x.url_resolved,homepage:x.homepage||'',category:radioCategory}));
+   if(alive)setRadioResults(clean);
   }catch(error){if(alive&&error.name!=='AbortError'){setRadioResults([]);setRadioError('Could not reach the free radio directory right now. Your featured stations are still available.');}}
   finally{if(alive)setRadioLoading(false);}
   };
