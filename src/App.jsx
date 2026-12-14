@@ -79,57 +79,73 @@ function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).ma
 function makePuzzle(){const board=[1,2,3,4,5,6,7,8,0];let empty=8,previous=-1;for(let n=0;n<160;n++){const options=[empty-3,empty+3,...(empty%3? [empty-1]:[]),...(empty%3!==2?[empty+1]:[])].filter(i=>i>=0&&i<9&&i!==previous);const pick=options[Math.floor(Math.random()*options.length)];[board[empty],board[pick]]=[board[pick],board[empty]];previous=empty;empty=pick;}return board;}
 function Music(){
  const scenes=[
-  {name:'Misty mountains',place:'Somewhere in the highlands',image:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=88',tone:'mountain'},
-  {name:'Quiet lake',place:'A little space to breathe',image:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2200&q=88',tone:'lake'},
-  {name:'Forest rain',place:'Let the noise fade away',image:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=88',tone:'forest'},
-  {name:'Ocean dusk',place:'Slow down with the tide',image:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=88',tone:'ocean'},
-  {name:'Evening sky',place:'A softer kind of night',image:'https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=2200&q=88',tone:'night'}
+  {name:'Misty mountains',place:'Somewhere in the highlands',image:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Quiet lake',place:'A little space to breathe',image:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Forest rain',place:'Let the noise fade away',image:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Ocean dusk',place:'Slow down with the tide',image:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=88'},
+  {name:'Evening sky',place:'A softer kind of night',image:'https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=2200&q=88'}
  ];
  const [scene,setScene]=useState(0);const [auto,setAuto]=useState(true);const [time,setTime]=useState(()=>new Date());const loungeRef=useRef(null);const [isFullscreen,setIsFullscreen]=useState(false);
- const audioRef=useRef(null);const melodyTimer=useRef(null);const [isPlaying,setIsPlaying]=useState(false);const [volume,setVolume]=useState(0.22);
+ const audioRef=useRef(null);const melodyTimer=useRef(null);const [isPlaying,setIsPlaying]=useState(false);const [volume,setVolume]=useState(.32);const [audioMessage,setAudioMessage]=useState('');
  useEffect(()=>{const sync=()=>setIsFullscreen(Boolean(document.fullscreenElement));document.addEventListener('fullscreenchange',sync);return()=>document.removeEventListener('fullscreenchange',sync);},[]);
  const toggleFullscreen=async()=>{try{if(!document.fullscreenElement){await loungeRef.current?.requestFullscreen?.();}else{await document.exitFullscreen?.();}}catch(e){console.warn('Fullscreen is unavailable in this browser.',e);}};
  useEffect(()=>{const clock=setInterval(()=>setTime(new Date()),1000);return()=>clearInterval(clock);},[]);
  useEffect(()=>{if(!auto)return;const timer=setInterval(()=>setScene(v=>(v+1)%scenes.length),18000);return()=>clearInterval(timer);},[auto]);
- useEffect(()=>{if(audioRef.current?.master)audioRef.current.master.gain.setTargetAtTime(volume,audioRef.current.context.currentTime,.12);},[volume]);
+ useEffect(()=>{const audio=audioRef.current;if(audio?.master&&audio.context){try{audio.master.gain.setTargetAtTime(volume,audio.context.currentTime,.08);}catch(e){}}},[volume]);
  const stopFlute=()=>{if(melodyTimer.current){clearTimeout(melodyTimer.current);melodyTimer.current=null;}const audio=audioRef.current;audioRef.current=null;if(audio){try{audio.context.close();}catch(e){}}setIsPlaying(false);};
- const startFlute=async()=>{
-  if(audioRef.current){stopFlute();return;}
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
-  const context=new AudioCtx();await context.resume();const master=context.createGain();master.gain.value=volume;master.connect(context.destination);audioRef.current={context,master};setIsPlaying(true);
-  // Original, generated flute-like melody: a slow minor-pentatonic phrase, not a Naruto recording.
-  const notes=[587.33,523.25,440,392,440,523.25,587.33,659.25,587.33,523.25,440,392,349.23,392,440,523.25,440,392,349.23,293.66];
-  let index=0;
-  const playNote=()=>{
-   const audio=audioRef.current;if(!audio||audio.context!==context)return;
-   const now=context.currentTime;const osc=context.createOscillator();const overtone=context.createOscillator();const tone=context.createGain();const air=context.createGain();const vibrato=context.createOscillator();const vibratoDepth=context.createGain();
-   osc.type='sine';osc.frequency.value=notes[index%notes.length];overtone.type='sine';overtone.frequency.value=notes[index%notes.length]*2;
-   tone.gain.setValueAtTime(.0001,now);tone.gain.exponentialRampToValueAtTime(.34,now+.16);tone.gain.setValueAtTime(.27,now+.58);tone.gain.exponentialRampToValueAtTime(.0001,now+1.32);
-   air.gain.value=.075;vibrato.frequency.value=4.7;vibratoDepth.gain.value=3.2;vibrato.connect(vibratoDepth);vibratoDepth.connect(osc.frequency);
-   osc.connect(tone);overtone.connect(tone);tone.connect(master);osc.start(now);overtone.start(now);vibrato.start(now);osc.stop(now+1.36);overtone.stop(now+1.36);vibrato.stop(now+1.36);
-   index++;melodyTimer.current=setTimeout(playNote,760);
-  };
-  playNote();
+ const startFlute=()=>{
+  if(audioRef.current){stopFlute();setAudioMessage('');return;}
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx){setAudioMessage('This browser does not support Web Audio. Try the latest Safari or Chrome.');return;}
+  try{
+   // Create and resume immediately inside the tap handler: required by iOS Safari.
+   const context=new AudioCtx({latencyHint:'interactive'});const master=context.createGain();const compressor=context.createDynamicsCompressor();
+   master.gain.value=volume;master.connect(compressor);compressor.threshold.value=-18;compressor.knee.value=18;compressor.ratio.value=3;compressor.attack.value=.012;compressor.release.value=.22;compressor.connect(context.destination);
+   audioRef.current={context,master};const resume=context.state==='suspended'?context.resume():Promise.resolve();setAudioMessage('Starting the flute…');
+   resume.then(()=>{
+    if(audioRef.current?.context!==context)return;
+    setIsPlaying(true);setAudioMessage('');
+    // Original generated melody; it is not a Naruto recording.
+    const notes=[587.33,523.25,440,392,440,523.25,587.33,659.25,587.33,523.25,440,392,349.23,392,440,523.25,440,392,349.23,293.66];
+    let index=0;
+    const playNote=()=>{
+     const audio=audioRef.current;if(!audio||audio.context!==context)return;
+     if(context.state!=='running'){setIsPlaying(false);setAudioMessage('Audio paused by the browser. Tap Play to resume.');return;}
+     const now=context.currentTime;const fundamental=notes[index%notes.length];
+     const osc=context.createOscillator();const harmonic=context.createOscillator();const tone=context.createGain();const harmonicGain=context.createGain();const vibrato=context.createOscillator();const vibratoDepth=context.createGain();
+     osc.type='sine';osc.frequency.setValueAtTime(fundamental,now);harmonic.type='sine';harmonic.frequency.setValueAtTime(fundamental*2,now);harmonicGain.gain.value=.12;
+     tone.gain.setValueAtTime(.0001,now);tone.gain.exponentialRampToValueAtTime(.72,now+.13);tone.gain.setValueAtTime(.56,now+.5);tone.gain.exponentialRampToValueAtTime(.0001,now+1.28);
+     vibrato.frequency.value=4.8;vibratoDepth.gain.value=3;vibrato.connect(vibratoDepth);vibratoDepth.connect(osc.frequency);
+     osc.connect(tone);harmonic.connect(harmonicGain);harmonicGain.connect(tone);tone.connect(master);
+     osc.start(now);harmonic.start(now);vibrato.start(now);osc.stop(now+1.31);harmonic.stop(now+1.31);vibrato.stop(now+1.31);
+     index++;melodyTimer.current=setTimeout(playNote,790);
+    };
+    playNote();
+   }).catch(error=>{if(audioRef.current?.context===context){setIsPlaying(false);setAudioMessage('Could not start audio. Tap Play again, and check your device volume.');console.warn('Audio start failed',error);}});
+  }catch(error){setAudioMessage('Audio could not start in this browser. Please try the latest Safari or Chrome.');console.warn('Web Audio unavailable',error);}
  };
- useEffect(()=>()=>{if(melodyTimer.current)clearTimeout(melodyTimer.current);const audio=audioRef.current;if(audio){audioRef.current=null;audio.context.close().catch(()=>{});}},[]);
+ useEffect(()=>{
+  const onVisibility=()=>{const audio=audioRef.current;if(!audio)return;if(document.hidden){setIsPlaying(false);}else if(audio.context.state!=='running'){setAudioMessage('Tap Play to resume the flute.');setIsPlaying(false);}};
+  document.addEventListener('visibilitychange',onVisibility);
+  return()=>{document.removeEventListener('visibilitychange',onVisibility);if(melodyTimer.current)clearTimeout(melodyTimer.current);const audio=audioRef.current;if(audio){audioRef.current=null;audio.context.close().catch(()=>{});}};
+ },[]);
  const current=scenes[scene];const next=()=>setScene(v=>(v+1)%scenes.length);
  const localTime=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Hobart',hour:'2-digit',minute:'2-digit',hour12:true}).format(time);
  return <section className="music-section section-wrap section-pad" id="music">
   <SectionTitle eyebrow="07 / A QUIETER CORNER">Find your <span className="muted">slow moment.</span></SectionTitle>
   <div ref={loungeRef} className="abbs-ambient" style={{'--scene-image':`url("${current.image}")`}}>
-   <div className="ambient-photo" key={current.image} style={{backgroundImage:`url("${current.image}")`}}/>
-   <div className="ambient-shade"/><div className="ambient-grain"/>
+   <div className="ambient-photo" key={current.image} style={{backgroundImage:`url("${current.image}")`}}/><div className="ambient-shade"/><div className="ambient-grain"/>
    <div className="ambient-stars" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><div className="ambient-moon" aria-hidden="true"/>
    <div className="ambient-content">
     <div className="ambient-topline"><span><i className="ambient-live-dot"/> ABBS’ QUIET SPACE</span><div className="ambient-top-actions"><span>HOBART · {localTime}</span><button type="button" className="ambient-fullscreen" onClick={toggleFullscreen} aria-label={isFullscreen?"Exit fullscreen":"Enter fullscreen"} title={isFullscreen?"Exit fullscreen":"Enter fullscreen"}>{isFullscreen?"↙":"⛶"} <span>{isFullscreen?"EXIT":"FULL SCREEN"}</span></button></div></div>
     <div className="ambient-center"><span className="ambient-small-label">TAKE A BREATH · YOU’RE RIGHT ON TIME</span><h3>Slow down<span>.</span><br/>Stay a while.</h3><p>{current.place}</p>
      <div className="ambient-controls"><button type="button" onClick={next}>Change scenery <span>↗</span></button><button type="button" className={auto?'ambient-auto active':'ambient-auto'} onClick={()=>setAuto(v=>!v)}><i/>{auto?'Auto changing':'Auto paused'}</button></div>
-     <div className="ambient-audio"><button type="button" className={isPlaying?'ambient-audio-toggle playing':'ambient-audio-toggle'} onClick={startFlute}><span className="audio-symbol">{isPlaying?'Ⅱ':'♫'}</span>{isPlaying?'Pause original flute':'Play original flute'}</button><label className="ambient-volume"><span>VOLUME</span><input aria-label="Flute volume" type="range" min="0" max=".55" step=".01" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></label><span className="ambient-audio-note">ORIGINAL · INSTRUMENTAL · NO VOCALS</span></div>
+     <div className="ambient-audio"><button type="button" className={isPlaying?'ambient-audio-toggle playing':'ambient-audio-toggle'} onClick={startFlute}><span className="audio-symbol">{isPlaying?'Ⅱ':'♫'}</span>{isPlaying?'Pause original flute':'Play original flute'}</button><label className="ambient-volume"><span>VOLUME</span><input aria-label="Flute volume" type="range" min="0" max=".7" step=".01" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></label><span className="ambient-audio-note">ORIGINAL · INSTRUMENTAL · NO VOCALS</span>{audioMessage&&<span className="ambient-audio-message" role="status">{audioMessage}</span>}</div>
     </div>
     <div className="ambient-bottom"><div><span className="ambient-scene-index">0{scene+1} / 0{scenes.length}</span><strong>{current.name}</strong></div><div className="ambient-progress">{scenes.map((s,i)=><button type="button" aria-label={`Show ${s.name}`} className={i===scene?'active':''} onClick={()=>setScene(i)} key={s.name}/>)}</div><span className="ambient-caption">A LITTLE ESCAPE, RIGHT HERE.</span></div>
    </div>
   </div>
-  <p className="ambient-footnote">A quiet nature lounge with an original, softly generated Japanese-inspired flute melody — no Naruto recordings, embeds or external player. Press play when you’re ready.</p>
+  <p className="ambient-footnote">Original Japanese-inspired flute ambience. If iPhone pauses audio after switching apps or locking the screen, tap Play again to resume.</p>
  </section>;
 }
 function AdSlot({placement='site'}){const enabled=import.meta.env.VITE_ADSENSE_ENABLED==='true';const client=import.meta.env.VITE_ADSENSE_CLIENT;const slot=placement==='game'?(import.meta.env.VITE_ADSENSE_SLOT_GAME||import.meta.env.VITE_ADSENSE_SLOT): (import.meta.env.VITE_ADSENSE_SLOT_SITE||import.meta.env.VITE_ADSENSE_SLOT);
