@@ -10,6 +10,39 @@ const projects=[
 ];
 const sceneImages=['hero3.jpeg','hero1.png','hero.png','hero4.PNG','lapy.jpg','contact1.png'];
 const symbols=['✦','☻','◆','♟'];
+function GitHubProjects(){
+ const [repos,setRepos]=useState([]);
+ const [loading,setLoading]=useState(true);
+ const [error,setError]=useState('');
+ const [filter,setFilter]=useState('ALL');
+ const [query,setQuery]=useState('');
+ const load=async()=>{
+  setLoading(true);setError('');
+  try{
+   const response=await fetch('https://api.github.com/users/abhisheklamichhane1/repos?per_page=100&sort=updated&type=owner');
+   if(!response.ok)throw new Error(response.status===403?'GitHub is temporarily rate-limiting requests. Please try again shortly.':'GitHub projects could not be loaded right now.');
+   const data=await response.json();
+   if(!Array.isArray(data))throw new Error('GitHub returned an unexpected response.');
+   setRepos(data.filter(r=>!r.fork).sort((x,y)=>new Date(y.updated_at)-new Date(x.updated_at)));
+  }catch(e){setError(e.message||'Unable to connect to GitHub.');}
+  finally{setLoading(false);}
+ };
+ useEffect(()=>{load();},[]);
+ const languages=['ALL',...new Set(repos.map(r=>r.language).filter(Boolean).sort())];
+ const visible=useMemo(()=>repos.filter(r=>(filter==='ALL'||r.language===filter)&&((r.name+' '+(r.description||'')+' '+(r.language||'')).toLowerCase().includes(query.toLowerCase()))),[repos,filter,query]);
+ const date=v=>new Intl.DateTimeFormat('en-AU',{month:'short',year:'numeric'}).format(new Date(v));
+ return <div className="github-work">
+  <div className="github-work-top"><div><span className="github-live-dot"/> LIVE FROM GITHUB <span className="github-work-count">{loading?'SYNCING…':error?'—':repos.length+' ORIGINAL REPOSITORIES'}</span></div><a href="https://github.com/abhisheklamichhane1?tab=repositories" target="_blank" rel="noreferrer">VIEW GITHUB PROFILE ↗</a></div>
+  <p className="github-work-lede">A live showcase of my public, original GitHub repositories. Project names, descriptions, languages and activity are read directly from GitHub — no sample projects or invented demos.</p>
+  <div className="github-work-tools"><input aria-label="Search GitHub projects" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search my projects…"/><div className="github-language-filters">{languages.map(l=><button type="button" className={filter===l?'active':''} key={l} onClick={()=>setFilter(l)}>{l}</button>)}</div></div>
+  {loading?<div className="github-work-state">CONNECTING TO GITHUB<span>Fetching public repositories…</span></div>:error?<div className="github-work-state">{error}<button type="button" onClick={load}>TRY AGAIN ↻</button></div>:visible.length===0?<div className="github-work-state">No repositories match this search.</div>:<div className="github-project-grid">{visible.map((r,i)=><article className="github-project-card" key={r.id}>
+   <div className="github-project-art"><span className="github-project-index">{String(i+1).padStart(2,'0')} / REPOSITORY</span><span className="github-project-symbol">{(r.language||r.name).slice(0,2).toUpperCase()}</span><span className="github-project-lang">{r.language||'SOURCE CODE'}</span></div>
+   <div className="github-project-body"><div className="github-project-title"><h3>{r.name.replace(/[-_]/g,' ')}</h3>{r.archived&&<span>ARCHIVED</span>}</div><p>{r.description||'Original repository on GitHub. Open the source to explore the project files, implementation and development history.'}</p><div className="github-project-meta"><span>{r.language||'MULTI / UNDEFINED'}</span><span>UPDATED {date(r.updated_at)}</span></div><div className="github-project-links"><a href={r.html_url} target="_blank" rel="noreferrer">VIEW SOURCE ↗</a>{r.homepage&&<a href={r.homepage} target="_blank" rel="noreferrer">LIVE DEMO ↗</a>}<span>★ {r.stargazers_count} &nbsp;⑂ {r.forks_count}</span></div></div>
+  </article>)}</div>}
+  <div className="github-work-bottom"><span>SHOWING {visible.length} OF {repos.length} ORIGINAL PUBLIC REPOSITORIES</span><a href="https://github.com/abhisheklamichhane1?tab=repositories" target="_blank" rel="noreferrer">OPEN FULL REPOSITORY LIST ↗</a></div>
+ </div>;
+}
+
 function Header(){
  const [open,setOpen]=useState(false);
  const links=[['Home','#home'],['About','#about'],['Stack','#skills'],['Projects','#work'],['Places','#places'],['Games','#games'],['Lofi','#music'],['Journey','#experience'],['Contact','#contact']];
@@ -251,7 +284,7 @@ export default function App(){
  <section className="intro-band"><div className="marquee-track"><span>IDEA → INTERFACE → IMPACT</span><b>✳</b><span>SOFTWARE WITH PURPOSE</span><b>✳</b><span>IDEA → INTERFACE → IMPACT</span><b>✳</b><span>SOFTWARE WITH PURPOSE</span></div></section>
  <section className="about section-wrap section-pad" id="about"><SectionTitle eyebrow="01 / THE PERSON BEHIND THE PIXELS">Curious mind.<br/><span className="muted">Builder’s mindset.</span></SectionTitle><div className="about-grid"><div className="about-aside"><div className="about-photo"><img src={A+'Profile3.PNG'} alt="Portrait of Abhishek"/></div><div className="photo-caption"><span>ABHISHEK LAMICHHANE</span><span>SOFTWARE DEVELOPER ↗</span></div></div><div className="about-copy"><p className="big-copy">I like making technology feel <em>simple, useful and human.</em></p><p>I’m a software developer based in Tasmania, Australia, with a Master of Information Technology and a background spanning web, mobile and application development.</p><p>My work centres on building scalable applications, connecting systems through APIs, and solving practical problems with clean, maintainable code. I enjoy the full journey — understanding a challenge, shaping the solution and bringing it to life.</p><p>Beyond the code, I’m a continuous learner who values collaboration, curiosity and thoughtful design.</p><div className="about-stats"><div><strong>2+</strong><span>YEARS DEVELOPMENT</span></div><div><strong>3+</strong><span>CORE PLATFORMS</span></div><div><strong>∞</strong><span>IDEAS TO EXPLORE</span></div></div></div></div></section>
  <section className="skills section-wrap section-pad" id="skills"><SectionTitle eyebrow="02 / TOOLS OF THE TRADE">A versatile <span className="muted">toolkit.</span></SectionTitle><div className="skills-grid"><article><span>01 / FRONTEND</span><h3>Interfaces & experience</h3><p>React · JavaScript · HTML · CSS · React Native · Expo</p></article><article><span>02 / BACKEND</span><h3>Logic & systems</h3><p>C# · ASP.NET Core Web API · Entity Framework Core · REST APIs</p></article><article><span>03 / DATA & CLOUD</span><h3>Data foundations</h3><p>Azure SQL · PostgreSQL · Git · Docker</p></article><article><span>04 / CREATIVE TECH</span><h3>Interactive thinking</h3><p>Unity · C# · UI design · Prototyping</p></article></div></section>
- <section className="work section-wrap section-pad" id="work"><SectionTitle eyebrow="03 / SELECTED WORK">Things I’ve <span className="muted">built.</span></SectionTitle><div className="project-grid">{projects.map((p,i)=><article className="project-card" key={p.name}><div className="project-image"><img src={p.img} alt={p.name}/><span>0{i+1}</span></div><div className="project-info"><p className="eyebrow">{p.type}</p><h3>{p.name}</h3><p>{p.desc}</p><span className="project-stack">{p.stack}</span></div></article>)}</div><a className="button button-outline" href="/projects/">Explore project archive ↗</a></section>
+ <section className="work section-wrap section-pad" id="work"><SectionTitle eyebrow="03 / SELECTED WORK">Things I’ve <span className="muted">built.</span></SectionTitle><GitHubProjects/></section>
  <HeritageScenes/><Games/><Music/>
  <section className="experience section-wrap section-pad" id="experience"><SectionTitle eyebrow="08 / THE JOURNEY SO FAR">Experience & <span className="muted">growth.</span></SectionTitle><div className="timeline"><article className="timeline-item"><span className="timeline-date">2026 — PRESENT</span><div className="timeline-main"><h3>Software Developer / ACS WIL</h3><p className="timeline-company">Advanced Consulting Services · Team 04</p><p>Collaborating on a social awareness web application, contributing to planning, teamwork and web development delivery.</p></div><span className="timeline-count">01</span></article><article className="timeline-item"><span className="timeline-date">2023 — 2024</span><div className="timeline-main"><h3>Software Developer</h3><p className="timeline-company">Project-based development</p><p>Built mobile and web application experiences, API integrations and practical software solutions.</p></div><span className="timeline-count">02</span></article><article className="timeline-item"><span className="timeline-date">2018 — 2021</span><div className="timeline-main"><h3>Game Developer</h3><p className="timeline-company">Unity / C#</p><p>Developed interactive game experiences and strengthened a foundation in programming.</p></div><span className="timeline-count">03</span></article></div><a className="text-link timeline-link" href="/experience/">Explore full experience ↗</a></section>
  <section className="education section-wrap section-pad" id="education"><SectionTitle eyebrow="09 / ALWAYS LEARNING">Education & <span className="muted">foundations.</span></SectionTitle><div className="education-list"><article><span className="edu-year">2022 — 2024</span><div><h3>Master of Information Technology</h3><p>University of Southern Queensland</p></div><span className="edu-status">COMPLETED</span></article><article><span className="edu-year">2018 — 2021</span><div><h3>Bachelor of Information Technology</h3><p>London Metropolitan University</p></div><span className="edu-status">COMPLETED</span></article></div></section>
