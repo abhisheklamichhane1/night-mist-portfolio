@@ -889,3 +889,14 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
 .journey-stamp span{font:7px/1.5 var(--mono);letter-spacing:1px}
 @media(max-width:900px){.journey-route{width:70%;right:0;top:17%}.journey-sun{right:10%;width:170px;height:170px}.journey-stamp{right:1%;top:5%}}
 @media(max-width:650px){.hero-home{background:linear-gradient(145deg,#0b101a,#17172a 60%,#102329)}.journey-route{width:92%;right:-10%;top:12%;height:35%}.journey-sun{width:120px;height:120px;right:6%;top:8%}.journey-label{font-size:6px}.journey-nepal{right:44%;top:15%}.journey-australia{right:4%;bottom:24%}.journey-hero-art .hero-portrait{left:0;width:45%;height:280px}.journey-feature-card{width:75%;right:0;top:29%;grid-template-columns:1fr;gap:8px;padding:9px}.journey-game-screen{min-height:105px}.journey-feature-card .featured-game-copy h3{margin:6px 0;font-size:16px}.journey-feature-card .featured-game-copy p{font-size:9px;margin-bottom:7px}.journey-feature-card .featured-game-copy .button,.journey-feature-card .featured-detail{padding:7px 9px;font-size:8px}.journey-stamp{top:1%;right:0;padding:7px 9px}.journey-stamp b{font-size:11px}.journey-stamp span{font-size:6px}.journey-hero-art .hero-float-code{left:0;top:8px;font-size:6px}.journey-hero-art .hero-float-location{left:0;bottom:0;font-size:6px}}
+
+/* Enhanced story-game atmosphere and character roster */
+.stick-mario{background:radial-gradient(ellipse at 80% 8%,rgba(104,208,255,.16),transparent 34%),radial-gradient(ellipse at 8% 75%,rgba(193,126,255,.17),transparent 42%),linear-gradient(145deg,#090e20,#182b4b 54%,#102f38)}
+.mario-stage{border-color:rgba(175,220,255,.42);box-shadow:0 0 0 1px rgba(255,255,255,.035),0 18px 55px rgba(0,0,0,.28),inset 0 0 80px rgba(120,170,255,.12)}
+.mario-stage canvas{filter:saturate(1.13) contrast(1.04)}
+.mario-cast button{transition:transform .18s,border-color .18s,background .18s}
+.mario-cast button:hover{transform:translateY(-2px);border-color:rgba(213,255,99,.65)}
+.mario-dialogue{background:linear-gradient(110deg,rgba(167,139,250,.12),rgba(110,215,210,.07));box-shadow:inset 3px 0 rgba(213,255,99,.55)}
+.mario-start-screen{background:radial-gradient(ellipse at 50% 45%,rgba(69,93,158,.32),transparent 60%),linear-gradient(90deg,rgba(5,9,22,.91),rgba(12,18,34,.69),rgba(5,9,22,.91))}
+.mario-start-screen button{background:linear-gradient(120deg,#8b69db,#3b9e9a);border-color:rgba(213,255,99,.7);box-shadow:0 0 28px rgba(139,105,219,.35)}
+@media(max-width:700px){.mario-header{flex-direction:column}.mario-stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}
