@@ -52,7 +52,7 @@ export default function StickmanStory(){
  const selectLevel=i=>{if(!unlocked.includes(i))return;setChapter(i);g.current=freshGame(i);setStarted(false);setDone(false);setDialogue('');setMessage(chapters[i].goal);};
  const move=(key,on)=>{keys.current[key]=on;};
  useEffect(()=>{const down=e=>{const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup',' ','a','d','w','e'].includes(k)){e.preventDefault();keys.current[k===' '?'jump':k]=true;}};const up=e=>{const k=e.key.toLowerCase();keys.current[k===' '?'jump':k]=false;};window.addEventListener('keydown',down);window.addEventListener('keyup',up);return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);};},[]);
- useEffect(()=>{const el=canvas.current;if(!el)return;const ctx=el.getContext('2d');let alive=true;
+ useEffect(()=>{const el=canvas.current;if(!el)return;const ctx=el.getContext('2d',{alpha:false});let alive=true;
  const loop=t=>{if(!alive)return;const dt=Math.min((t-(last.current||t))/16.67,1.8);last.current=t;const game=g.current,chapterData=chapters[game.chapter];game.frame+=dt;const cam=game.camera;
  drawScene(ctx,chapterData,cam,game.frame);
  // Soft atmospheric lighting and distant parallax glows.
