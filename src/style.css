@@ -403,3 +403,16 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
 @keyframes ambient-moon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
 @media(max-width:650px){.abbs-ambient{height:620px;min-height:620px;border-radius:10px}.ambient-content{padding:20px}.ambient-center{padding:50px 0}.ambient-center h3{font-size:clamp(52px,14vw,76px);letter-spacing:-3.5px}.ambient-center>p{font-size:15px}.ambient-topline,.ambient-bottom{font-size:7px;letter-spacing:.8px}.ambient-caption{display:none}.ambient-bottom{align-items:flex-end}.ambient-progress{gap:4px}.ambient-progress button{width:13px}.ambient-progress button.active{width:27px}.ambient-moon{right:12%;top:22%;width:70px}}
 @media(prefers-reduced-motion:reduce){.ambient-photo,.ambient-live-dot,.ambient-moon,.ambient-stars i{animation:none!important}.ambient-photo{transform:none}}
+
+
+/* Fullscreen lounge controls */
+.ambient-top-actions{display:flex;align-items:center;gap:18px}
+.ambient-fullscreen{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid rgba(255,255,255,.38);border-radius:3px;background:rgba(10,15,20,.28);color:#fff;font:8px var(--mono);letter-spacing:1px;cursor:pointer;backdrop-filter:blur(10px);transition:background .2s,border-color .2s}
+.ambient-fullscreen:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.8)}
+.ambient-fullscreen:first-letter{font-size:17px}
+.abbs-ambient:fullscreen{width:100vw;height:100vh;min-height:100vh;max-height:100vh;border:0;border-radius:0;background:#080d12}
+.abbs-ambient:fullscreen .ambient-content{min-height:100vh;padding:clamp(28px,5vw,70px)}
+.abbs-ambient:fullscreen .ambient-center{padding:8vh 0}
+.abbs-ambient:fullscreen .ambient-center h3{font-size:clamp(76px,11vw,150px)}
+.abbs-ambient:fullscreen .ambient-photo{animation:ambient-drift 38s ease-in-out infinite alternate}
+@media(max-width:650px){.ambient-top-actions{gap:8px;align-items:flex-end;flex-direction:column}.ambient-fullscreen{padding:6px 8px;font-size:7px}.abbs-ambient:fullscreen .ambient-content{padding:20px}}
