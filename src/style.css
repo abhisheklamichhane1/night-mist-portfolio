@@ -517,3 +517,35 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
 .ambient-clock-copy em{font-size:8px;letter-spacing:1.1px}
 @media(max-width:720px){.radio-heading{display:block}.radio-live-mark{width:fit-content;margin-top:16px}.radio-station-grid{grid-template-columns:1fr}.radio-player{gap:10px;flex-wrap:wrap}.radio-disc{flex-basis:45px;width:45px;height:45px}.radio-now{min-width:calc(100% - 75px)}.radio-play-button{margin-left:auto}.radio-volume{margin-left:auto}.ambient-clock{min-width:220px;padding:10px 13px 10px 10px;gap:12px}.ambient-clock-face{flex-basis:54px;width:54px;height:54px}.clock-hour{height:12px}.clock-minute{height:18px}.clock-second{height:20px}.ambient-clock-copy strong{font-size:25px}}
 @media(max-width:420px){.abbs-radio-station{padding:18px 14px}.radio-filters button{padding:8px 9px;font-size:7px}.radio-search small{display:none}.ambient-clock{min-width:0;padding:8px 10px;gap:9px}.ambient-clock-face{flex-basis:45px;width:45px;height:45px}.ambient-clock-copy strong{font-size:21px}.ambient-clock-copy small,.ambient-clock-copy em{font-size:6px}}
+
+
+/* Compact radio controls live inside the Quiet Space scene */
+.ambient-radio{width:min(690px,100%);margin-top:18px;padding:13px 14px 12px;border:1px solid rgba(245,239,255,.24);border-radius:8px;background:rgba(12,15,23,.72);backdrop-filter:blur(16px);box-shadow:0 12px 35px rgba(0,0,0,.2);text-align:left}
+.ambient-radio-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.ambient-radio-top>span{display:flex;align-items:center;gap:7px;color:#d8c9e8;font:8px var(--mono);letter-spacing:1.25px;white-space:nowrap}
+.ambient-radio-top>span i{width:6px;height:6px;border-radius:50%;background:#e88ea8;box-shadow:0 0 9px #e88ea8}
+.ambient-radio-search{display:flex;align-items:center;gap:8px;width:min(220px,48%);padding:5px 9px;border:1px solid rgba(255,255,255,.16);border-radius:4px;background:rgba(255,255,255,.05)}
+.ambient-radio-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:9px var(--font)}
+.ambient-radio-search input::placeholder{color:#b5adbd}
+.ambient-radio-search small{color:#d8c9e8;font-size:14px}
+.ambient-radio-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ambient-radio-filters button{padding:7px 9px;border:1px solid rgba(255,255,255,.17);border-radius:3px;background:rgba(255,255,255,.035);color:#d2cbd8;font:7px var(--mono);letter-spacing:.55px;cursor:pointer;transition:.2s}
+.ambient-radio-filters button:hover,.ambient-radio-filters button.active{border-color:#d0b3ec;background:rgba(190,157,222,.22);color:#fff}
+.ambient-radio-now{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid rgba(255,255,255,.13);border-radius:4px;background:rgba(255,255,255,.055)}
+.ambient-radio-equalizer{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(204,174,230,.2);color:#e7d4f7;font-size:17px}
+.ambient-radio-track{display:grid;gap:3px;flex:1;min-width:0}
+.ambient-radio-track small,.ambient-radio-now label small{color:#bba9cd;font:7px var(--mono);letter-spacing:1px}
+.ambient-radio-track strong{overflow:hidden;color:#fff;font:500 12px var(--display);text-overflow:ellipsis;white-space:nowrap}
+.ambient-radio-play{display:grid;place-items:center;width:29px;height:29px;border:1px solid #d9c0ed;border-radius:50%;background:#c9ade4;color:#21182a;font-size:10px;cursor:pointer}
+.ambient-radio-play:disabled{opacity:.35;cursor:not-allowed}
+.ambient-radio-now label{display:flex;align-items:center;gap:6px;color:#c9bfd2}
+.ambient-radio-now label input{width:58px;accent-color:#c9ade4}
+.ambient-radio-stations{display:flex;gap:6px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:thin;scrollbar-color:rgba(211,184,235,.4) transparent}
+.ambient-radio-stations button{display:flex;align-items:center;gap:8px;flex:0 0 auto;max-width:210px;padding:7px 9px;border:1px solid rgba(255,255,255,.13);border-radius:3px;background:rgba(255,255,255,.045);color:#eae4ef;cursor:pointer}
+.ambient-radio-stations button.active,.ambient-radio-stations button:hover{border-color:rgba(218,190,241,.7);background:rgba(192,158,224,.17)}
+.ambient-radio-stations button span{color:#a99bb7;font:7px var(--mono)}
+.ambient-radio-stations button strong{overflow:hidden;max-width:145px;font:9px var(--display);text-overflow:ellipsis;white-space:nowrap}
+.ambient-radio-stations button i{color:#d7c0eb;font-size:9px;font-style:normal}
+.ambient-radio-hint,.ambient-radio-error{display:block;margin-top:6px;color:#cbb7dd;font:7px var(--mono);letter-spacing:.5px}
+.ambient-radio-error{color:#ffbdc9}
+@media(max-width:650px){.ambient-radio{margin-top:13px;padding:10px}.ambient-radio-top{align-items:flex-start;flex-direction:column}.ambient-radio-search{width:100%}.ambient-radio-filters{gap:5px}.ambient-radio-filters button{padding:7px 8px;font-size:6px}.ambient-radio-now{gap:7px}.ambient-radio-now label input{width:42px}.ambient-radio-stations button{max-width:175px}}
