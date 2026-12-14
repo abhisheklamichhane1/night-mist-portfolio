@@ -85,7 +85,9 @@ function Music(){
   {name:'Ocean dusk',place:'Slow down with the tide',image:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=88',tone:'ocean'},
   {name:'Evening sky',place:'A softer kind of night',image:'https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=2200&q=88',tone:'night'}
  ];
- const [scene,setScene]=useState(0);const [auto,setAuto]=useState(true);const [time,setTime]=useState(()=>new Date());
+ const [scene,setScene]=useState(0);const [auto,setAuto]=useState(true);const [time,setTime]=useState(()=>new Date());const loungeRef=useRef(null);const [isFullscreen,setIsFullscreen]=useState(false);
+ useEffect(()=>{const sync=()=>setIsFullscreen(Boolean(document.fullscreenElement));document.addEventListener('fullscreenchange',sync);return()=>document.removeEventListener('fullscreenchange',sync);},[]);
+ const toggleFullscreen=async()=>{try{if(!document.fullscreenElement){await loungeRef.current?.requestFullscreen?.();}else{await document.exitFullscreen?.();}}catch(e){console.warn('Fullscreen is unavailable in this browser.',e);}};
  useEffect(()=>{const clock=setInterval(()=>setTime(new Date()),1000);return()=>clearInterval(clock);},[]);
  useEffect(()=>{if(!auto)return;const timer=setInterval(()=>setScene(v=>(v+1)%scenes.length),18000);return()=>clearInterval(timer);},[auto]);
  const current=scenes[scene];
@@ -93,14 +95,14 @@ function Music(){
  const localTime=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Hobart',hour:'2-digit',minute:'2-digit',hour12:true}).format(time);
  return <section className="music-section section-wrap section-pad" id="music">
   <SectionTitle eyebrow="07 / A QUIETER CORNER">Find your <span className="muted">slow moment.</span></SectionTitle>
-  <div className="abbs-ambient" style={{'--scene-image':`url("${current.image}")`}}>
+  <div ref={loungeRef} className="abbs-ambient" style={{'--scene-image':`url("${current.image}")`}}>
    <div className="ambient-photo" key={current.image} style={{backgroundImage:`url("${current.image}")`}}/>
    <div className="ambient-shade"/>
    <div className="ambient-grain"/>
    <div className="ambient-stars" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
    <div className="ambient-moon" aria-hidden="true"/>
    <div className="ambient-content">
-    <div className="ambient-topline"><span><i className="ambient-live-dot"/> ABBS’ QUIET SPACE</span><span>HOBART · {localTime}</span></div>
+    <div className="ambient-topline"><span><i className="ambient-live-dot"/> ABBS’ QUIET SPACE</span><div className="ambient-top-actions"><span>HOBART · {localTime}</span><button type="button" className="ambient-fullscreen" onClick={toggleFullscreen} aria-label={isFullscreen?"Exit fullscreen":"Enter fullscreen"} title={isFullscreen?"Exit fullscreen":"Enter fullscreen"}>{isFullscreen?"↙":"⛶"} <span>{isFullscreen?"EXIT":"FULL SCREEN"}</span></button></div></div>
     <div className="ambient-center"><span className="ambient-small-label">TAKE A BREATH · YOU’RE RIGHT ON TIME</span><h3>Slow down<span>.</span><br/>Stay a while.</h3><p>{current.place}</p><div className="ambient-controls"><button type="button" onClick={next}>Change scenery <span>↗</span></button><button type="button" className={auto?'ambient-auto active':'ambient-auto'} onClick={()=>setAuto(v=>!v)}><i/>{auto?'Auto changing':'Auto paused'}</button></div></div>
     <div className="ambient-bottom"><div><span className="ambient-scene-index">0{scene+1} / 0{scenes.length}</span><strong>{current.name}</strong></div><div className="ambient-progress">{scenes.map((s,i)=><button type="button" aria-label={`Show ${s.name}`} className={i===scene?'active':''} onClick={()=>setScene(i)} key={s.name}/>)}</div><span className="ambient-caption">A LITTLE ESCAPE, RIGHT HERE.</span></div>
    </div>
