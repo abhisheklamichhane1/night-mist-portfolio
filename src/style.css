@@ -754,3 +754,44 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
  .abbs-ambient:fullscreen .ambient-clock-copy em,.abbs-ambient.mobile-fullscreen .ambient-clock-copy em{font-size:7px;letter-spacing:1px}
  .abbs-ambient:fullscreen .ambient-fullscreen,.abbs-ambient.mobile-fullscreen .ambient-fullscreen{top:14px;right:14px;padding:9px 11px}
 }
+
+
+/* The Long Way Forward — expanded story-game interface */
+.stick-story-v2{background:radial-gradient(ellipse at 12% 0%,rgba(144,117,196,.22),transparent 40%),linear-gradient(145deg,#101b30,#20233b 58%,#183a3d);border-color:rgba(207,190,255,.35);box-shadow:0 24px 70px rgba(3,7,18,.42)}
+.stick-story-v2 .stick-kicker{color:#d8c4ff;letter-spacing:1.7px}
+.stick-story-v2 .stick-story-top h3 em{color:#d8c4ff}
+.stick-story-v2 .stick-progress{padding:12px 14px;border:1px solid rgba(220,208,255,.2);border-radius:8px;background:rgba(255,255,255,.045)}
+.stick-timeline{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:18px 0 15px}
+.stick-timeline button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:74px;padding:10px 9px;border:1px solid rgba(214,203,255,.18);border-radius:7px;background:rgba(255,255,255,.045);color:#b9c4d5;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.stick-timeline button b{font:800 10px var(--mono);color:#d8c4ff}
+.stick-timeline button span{font-size:9px;line-height:1.35;font-weight:700}
+.stick-timeline button i{font:7px var(--mono);font-style:normal;letter-spacing:1px;color:#8993a6}
+.stick-timeline button.active{border-color:#d8c4ff;background:linear-gradient(145deg,rgba(165,132,220,.28),rgba(255,255,255,.07));color:#fff;box-shadow:0 0 24px rgba(177,146,236,.12);transform:translateY(-2px)}
+.stick-timeline button.unlocked{border-color:rgba(190,232,208,.34);color:#e2f3e8}
+.stick-timeline button.unlocked b{color:#a9e3c0}
+.stick-timeline button:disabled{cursor:not-allowed;opacity:.65}
+.stick-story-v2 .stick-chapter{border-left-color:#cbb5f1;border-radius:0 8px 8px 0;background:linear-gradient(100deg,rgba(191,159,239,.1),rgba(255,255,255,.025))}
+.stick-story-v2 .stick-chapter span{color:#cbb5f1}
+.stick-story-v2 .stick-chapter p{font-size:12px;line-height:1.8;color:#d1d8e5}
+.stick-story-v2 .stick-chapter small{display:block;margin-top:10px;color:#c9e8d4;font:800 9px var(--mono);letter-spacing:.7px}
+.stick-companion{display:flex;align-items:center;gap:12px;margin:0 0 13px;padding:11px 14px;border:1px solid rgba(219,202,255,.2);border-radius:8px;background:rgba(9,14,28,.35)}
+.companion-avatar{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:linear-gradient(145deg,#cdb4f5,#8bc9bd);color:#1b2034;font-size:19px}
+.stick-companion>div{min-width:0;flex:1}
+.stick-companion b{color:#f0e8ff;font:800 9px var(--mono);letter-spacing:1px}
+.stick-companion p{margin:4px 0 0;color:#c9d3df;font-size:11px;line-height:1.5}
+.companion-tag{color:#9caac0;font:7px var(--mono);letter-spacing:1px;white-space:nowrap}
+.stick-story-v2 .stick-canvas-wrap{border-color:rgba(218,204,255,.36);border-radius:9px;box-shadow:inset 0 0 40px rgba(0,0,0,.18)}
+.stick-story-v2 .stick-overlay{background:linear-gradient(90deg,rgba(7,12,25,.91),rgba(12,18,34,.72),rgba(7,12,25,.91));backdrop-filter:blur(3px)}
+.stick-story-v2 .stick-overlay>span{color:#d8c4ff}
+.stick-story-v2 .stick-overlay p{max-width:640px;max-height:30%;overflow:auto;font-size:11px;line-height:1.65}
+.stick-quest-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;padding:11px 13px;border:1px solid rgba(218,204,255,.17);border-radius:7px;background:rgba(255,255,255,.035)}
+.stick-quest-bar>span:first-child{margin-right:4px;color:#d8c4ff;font:800 8px var(--mono);letter-spacing:1.3px}
+.stick-quest-bar b{padding:6px 8px;border-radius:4px;background:rgba(255,255,255,.055);color:#d4deea;font-size:9px;font-weight:600}
+.stick-quest-bar .quest-progress{margin-left:auto;color:#c7ebd2;font:800 8px var(--mono);letter-spacing:.8px}
+.stick-story-v2 .stick-status{min-height:14px;color:#d7c4ff}
+.stick-ending-choice{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.stick-ending-choice button{padding:11px 13px;border:1px solid rgba(220,204,255,.55);border-radius:5px;background:rgba(170,137,220,.22);color:#fff;font:800 8px var(--mono);letter-spacing:.6px;cursor:pointer}
+.stick-ending-choice button:hover{background:rgba(170,137,220,.42)}
+.ending-note{color:#c8f0d8!important}
+@media(max-width:850px){.stick-timeline{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.stick-timeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.stick-timeline button{min-height:58px;padding:8px}.stick-timeline button span{font-size:8px}.stick-companion{align-items:flex-start}.companion-tag{display:none}.stick-quest-bar{gap:6px}.stick-quest-bar b{font-size:8px}.stick-quest-bar .quest-progress{margin-left:0;width:100%}.stick-story-v2 .stick-overlay p{max-height:34%;font-size:9px}.stick-ending-choice{display:grid;width:100%}.stick-ending-choice button{width:100%}}
