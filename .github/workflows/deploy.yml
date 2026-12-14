@@ -1,4 +1,5 @@
 name: Deploy Night Mist Portfolio
+# Rebuild after EmailJS repository secrets were configured
 
 on:
   push:
