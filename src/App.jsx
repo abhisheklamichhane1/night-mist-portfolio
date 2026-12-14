@@ -162,7 +162,7 @@ function Music(){
   {name:'Radio Paradise · Mellow Mix',country:'Global · Mellow / Eclectic',category:'sad',url:'https://stream.radioparadise.com/mellow-320',homepage:'https://radioparadise.com/'}
  ];
  const radioFilters=[{id:'focus',label:'STUDY · WORK FOCUS',tag:'focus'},{id:'nepali',label:'NEPALI INSTRUMENTAL',tag:'nepali'},{id:'anime',label:'ANIME · SAD',tag:'anime'},{id:'peace',label:'PEACE · FLUTE',tag:'flute'},{id:'guitar',label:'PEACEFUL GUITAR',tag:'guitar'}];
- const visibleCurated=[];
+ const visibleCurated=curatedStations.filter(st=>{if(radioCategory==='focus')return ['SomaFM · Drone Zone','SomaFM · Space Station','SomaFM · Groove Salad'].includes(st.name);if(radioCategory==='nepali')return false;if(radioCategory==='anime')return ['SomaFM · Lush','Radio Paradise · Mellow Mix'].includes(st.name);if(radioCategory==='peace')return ['SomaFM · Drone Zone','SomaFM · Space Station'].includes(st.name);if(radioCategory==='guitar')return ['SomaFM · Lush','Radio Paradise · Mellow Mix'].includes(st.name);return true;});
  useEffect(()=>{
   let alive=true;const controller=new AbortController();
   const load=async()=>{setRadioLoading(true);setRadioError('');try{
@@ -171,10 +171,10 @@ function Music(){
    const params=new URLSearchParams({limit:'45',hidebroken:'true',order:'clickcount',reverse:'true'});
    if(query)params.set('name',query);
    else if(radioCategory==='nepali'){params.set('tag','nepali');params.set('countrycode','NP');}
-   else if(radioCategory==='anime')params.set('tag','anime');
+   else if(radioCategory==='anime')params.set('tag','chillout');
    else if(radioCategory==='focus')params.set('tag','focus');
-   else if(radioCategory==='guitar')params.set('tag','guitar');
-   else if(radioCategory==='peace'){params.set('tag','flute');}
+   else if(radioCategory==='guitar')params.set('tag','acoustic');
+   else if(radioCategory==='peace'){params.set('tag','ambient');}
    else if(filter.tag)params.set('tag',filter.tag);
    const response=await fetch('https://de1.api.radio-browser.info/json/stations/search?'+params.toString(),{signal:controller.signal,headers:{'User-Agent':'AbbsQuietSpace/1.0'}});
    if(!response.ok)throw new Error('Radio directory is temporarily unavailable.');
@@ -187,7 +187,7 @@ function Music(){
   const timer=setTimeout(load,260);
   return()=>{alive=false;clearTimeout(timer);controller.abort();};
  },[radioCategory,radioSearch]);
- const playRadio=(station)=>{const player=radioRef.current;if(!player)return;setRadioStation(station);setRadioError('');player.src=station.url;player.volume=radioVolume;player.play().then(()=>{setRadioPlaying(true);setShowRadio(false);}).catch(()=>{setRadioPlaying(false);setRadioError('This station did not start. Try another stream or open its station website.');});};
+ const playRadio=(station)=>{const player=radioRef.current;if(!player)return;setRadioStation(station);setRadioError('');player.src=station.url;player.volume=radioVolume;player.play().then(()=>{setRadioPlaying(true);setShowRadio(false);}).catch(error=>{setRadioPlaying(false);setRadioError(error?.name==='NotAllowedError'?'Your browser blocked playback. Tap the play button once more.':'This stream may be offline or blocked. Try another station.');});};
  const toggleRadio=()=>{const player=radioRef.current;if(!player||!radioStation)return;if(radioPlaying){player.pause();setRadioPlaying(false);}else{player.play().then(()=>setRadioPlaying(true)).catch(()=>setRadioError('Tap play again to resume this stream.'));}};
  const changeRadioVolume=value=>{setRadioVolume(value);if(radioRef.current)radioRef.current.volume=value;};
  const radioItems=[...visibleCurated,...radioResults].filter((st,i,arr)=>arr.findIndex(x=>x.url===st.url)===i);const quoteSets={focus:['Small steps still move you forward.','Your future is built by what you do today.','Focus on progress, not perfection.','You are closer than you think.','One page. One task. One quiet win.','Give your dreams the time they deserve.','Consistency makes the impossible familiar.','You can begin again, right now.'],nepali:['Let your roots remind you how far you can grow.','Carry your dreams like the mountains carry the sky.','A calm heart can travel a thousand miles.','Every new sunrise is another chance.','Let the rhythm bring you back to yourself.'],anime:['Even the longest night gives way to morning.','Your story is still unfolding beautifully.','Keep going; your next chapter is waiting.','There is courage in starting over.','Somewhere, a brighter version of you is growing.'],peace:['Breathe in peace. Breathe out what you cannot carry.','You do not have to solve everything tonight.','Let the quiet hold you for a moment.','Rest is part of the journey, too.','Slow progress is still progress.'],guitar:['Make room for the life that makes you feel alive.','A softer moment can change your whole day.','Let hope be louder than doubt.','You deserve the peace you give to others.','Keep your heart open to beautiful things.']};const quoteList=quoteSets[radioCategory]||quoteSets.focus;useEffect(()=>{const timer=setInterval(()=>setQuoteIndex(v=>(v+1)%quoteList.length),radioPlaying?11000:18000);return()=>clearInterval(timer);},[radioCategory,radioPlaying,quoteList.length]);
