@@ -848,3 +848,44 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
 .mario-footer b{color:#cbb5ff}
 @media(max-width:900px){.mario-levels{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:620px){.stick-mario{padding:12px;border-radius:10px}.mario-header{display:block}.mario-stats{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:12px}.mario-levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mario-levels button{min-height:52px}.mario-story-card p{font-size:10px}.mario-cast{gap:5px}.cast-title{width:100%}.mario-cast button{font-size:7px;padding:6px}.mario-stage canvas{min-height:190px;object-fit:cover}.mario-dialogue{grid-template-columns:1fr}.mario-dialogue small{grid-column:1}.mario-controls{display:block}.mario-controls>div:first-child{grid-template-columns:1fr 1fr;margin-bottom:12px}.mario-touch{justify-content:space-between}.mario-touch button{flex:1}.mario-footer{font-size:6px}}
+
+
+/* Homepage refresh — replace outer-space effects with a living journey map */
+.hero-home{background:radial-gradient(ellipse at 82% 62%,rgba(114,91,174,.25),transparent 36%),radial-gradient(ellipse at 12% 85%,rgba(63,132,116,.18),transparent 38%),linear-gradient(125deg,#0b101a 0%,#17172a 54%,#101e25 100%)}
+.hero-home:before{opacity:.12;background-image:linear-gradient(rgba(209,204,230,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(209,204,230,.12) 1px,transparent 1px);background-size:54px 54px}
+.journey-backdrop{z-index:0!important;opacity:1}
+.journey-grid{position:absolute;inset:0;background:linear-gradient(130deg,transparent 45%,rgba(164,145,205,.07) 45.1%,transparent 45.4%),linear-gradient(35deg,transparent 55%,rgba(141,190,166,.08) 55.1%,transparent 55.4%);mask-image:linear-gradient(to bottom,#000,transparent 95%)}
+.journey-sun{position:absolute;right:15%;top:7%;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#f8e1b4 0,#d9b98c 18%,#8e8a9d 55%,rgba(94,113,124,.1) 72%);opacity:.38;filter:blur(1px)}
+.journey-route{position:absolute;right:4%;top:25%;width:57%;height:42%;border-top:2px dashed rgba(205,188,241,.38);border-radius:50%;transform:rotate(-13deg)}
+.journey-route span{position:absolute;width:8px;height:8px;border-radius:50%;background:#d9c6ff;box-shadow:0 0 15px #c7b1ff;animation:routePulse 3s ease-in-out infinite}
+.journey-route span:nth-child(1){left:4%;top:48%}.journey-route span:nth-child(2){left:25%;top:14%;animation-delay:.5s}.journey-route span:nth-child(3){left:49%;top:1%;animation-delay:1s}.journey-route span:nth-child(4){left:73%;top:19%;animation-delay:1.5s}.journey-route span:nth-child(5){right:2%;top:58%;animation-delay:2s}
+@keyframes routePulse{0%,100%{transform:scale(.8);opacity:.5}50%{transform:scale(1.5);opacity:1}}
+.journey-label{position:absolute;color:#d9d0ed;font:800 8px var(--mono);letter-spacing:1.5px;opacity:.55}
+.journey-nepal{right:43%;top:24%}.journey-australia{right:7%;bottom:18%}
+.journey-hill{position:absolute;bottom:0;width:55%;height:150px;opacity:.17;clip-path:polygon(0 100%,15% 62%,28% 77%,48% 20%,62% 65%,78% 36%,100% 100%);background:linear-gradient(130deg,#92a6a1,#62658c)}
+.hill-a{left:0}.hill-b{right:-5%;transform:scaleX(-1);opacity:.13}
+.hero-home-inner,.hero-quick-links{z-index:2}
+.journey-hero-art .hero-portrait-halo{width:440px;height:440px;background:radial-gradient(circle,rgba(177,153,218,.28),rgba(105,148,137,.12) 42%,transparent 70%)}
+.journey-hero-art .hero-portrait{mix-blend-mode:normal;border:1px solid rgba(231,220,255,.25);border-radius:46% 46% 12px 12px;mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);filter:drop-shadow(0 18px 34px rgba(0,0,0,.4))}
+.journey-hero-art .hero-portrait img{opacity:.94}
+.journey-hero-art .hero-float-code,.journey-hero-art .hero-float-location{border-color:rgba(192,177,221,.34);background:rgba(16,25,31,.86);color:#e5dfef}
+.journey-feature-card{border:1px solid rgba(195,177,224,.46);background:linear-gradient(135deg,rgba(25,30,43,.97),rgba(14,26,31,.97));box-shadow:0 20px 65px rgba(0,0,0,.48),0 0 35px rgba(128,155,145,.12)}
+.journey-game-screen{border:1px solid rgba(213,199,232,.45);background:linear-gradient(155deg,#e2b98e 0%,#b5a3a1 43%,#405a65 44%,#263b42 100%)}
+.journey-game-screen small{z-index:5;color:#fff;text-shadow:0 1px 4px #111}
+.mini-world{position:absolute;inset:0;overflow:hidden}
+.mini-sun{position:absolute;right:14%;top:18%;width:42px;height:42px;border-radius:50%;background:#ffe6b9;box-shadow:0 0 35px rgba(255,223,168,.8)}
+.mini-mountain{position:absolute;bottom:22%;width:0;height:0;border-left:85px solid transparent;border-right:85px solid transparent;border-bottom:110px solid #637b7c}
+.mountain-one{left:-5%}.mountain-two{right:-8%;border-bottom-color:#425c64;transform:scale(.8)}
+.mini-road{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(165deg,#617b6c,#314e4b);clip-path:polygon(36% 0,65% 0,100% 100%,0 100%)}
+.mini-walker{position:absolute;z-index:3;left:48%;bottom:25%;font-size:34px;color:#fff;text-shadow:0 3px 8px #18232a;animation:walkBob 1.3s ease-in-out infinite}
+.mini-home{position:absolute;left:12%;bottom:25%;font-size:34px;color:#fff;text-shadow:0 2px 8px #233}
+.mini-code{position:absolute;right:13%;bottom:27%;font:900 19px var(--mono);color:#f1d5aa;text-shadow:0 2px 8px #17232b}
+@keyframes walkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.journey-feature-card .featured-pill{background:#4c625a;color:#f1e8d9}
+.journey-feature-card .featured-game-copy h3 b{color:#c6d9bd}
+.journey-feature-card .featured-detail{border-color:#657b71}
+.journey-stamp{position:absolute;right:3%;top:9%;z-index:3;display:flex;flex-direction:column;gap:5px;padding:10px 13px;border:1px solid rgba(215,199,235,.3);border-radius:8px;background:rgba(18,27,33,.78);backdrop-filter:blur(10px);color:#e7deef}
+.journey-stamp b{font:900 15px var(--mono);color:#d5c4ef}
+.journey-stamp span{font:7px/1.5 var(--mono);letter-spacing:1px}
+@media(max-width:900px){.journey-route{width:70%;right:0;top:17%}.journey-sun{right:10%;width:170px;height:170px}.journey-stamp{right:1%;top:5%}}
+@media(max-width:650px){.hero-home{background:linear-gradient(145deg,#0b101a,#17172a 60%,#102329)}.journey-route{width:92%;right:-10%;top:12%;height:35%}.journey-sun{width:120px;height:120px;right:6%;top:8%}.journey-label{font-size:6px}.journey-nepal{right:44%;top:15%}.journey-australia{right:4%;bottom:24%}.journey-hero-art .hero-portrait{left:0;width:45%;height:280px}.journey-feature-card{width:75%;right:0;top:29%;grid-template-columns:1fr;gap:8px;padding:9px}.journey-game-screen{min-height:105px}.journey-feature-card .featured-game-copy h3{margin:6px 0;font-size:16px}.journey-feature-card .featured-game-copy p{font-size:9px;margin-bottom:7px}.journey-feature-card .featured-game-copy .button,.journey-feature-card .featured-detail{padding:7px 9px;font-size:8px}.journey-stamp{top:1%;right:0;padding:7px 9px}.journey-stamp b{font-size:11px}.journey-stamp span{font-size:6px}.journey-hero-art .hero-float-code{left:0;top:8px;font-size:6px}.journey-hero-art .hero-float-location{left:0;bottom:0;font-size:6px}}
