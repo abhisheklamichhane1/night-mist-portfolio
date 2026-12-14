@@ -670,3 +670,43 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
  .abbs-ambient.mobile-fullscreen .ambient-radio-stations{max-height:58px}
  .abbs-ambient.mobile-fullscreen .ambient-bottom{padding-top:4px}
 }
+
+
+/* Always-visible signature clock + ABBS Quiet Space identity */
+.abbs-ambient .ambient-content{position:relative;z-index:2}
+.abbs-ambient .ambient-topline{position:relative;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.abbs-ambient .ambient-topline>span{display:inline-flex;align-items:center;gap:11px;padding:11px 16px;border:1px solid rgba(244,230,255,.32);border-radius:7px;background:linear-gradient(110deg,rgba(13,18,29,.34),rgba(120,91,145,.18));color:#fff;font:700 11px var(--mono);letter-spacing:2.4px;text-shadow:0 2px 15px rgba(0,0,0,.75);box-shadow:0 8px 28px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(5px)}
+.abbs-ambient .ambient-live-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#c5f3d7;box-shadow:0 0 12px #b7f3cf,0 0 24px rgba(183,243,207,.65)}
+.abbs-ambient .ambient-top-actions{position:relative;z-index:9;display:flex;align-items:center;gap:13px}
+.abbs-ambient .ambient-clock{position:relative;z-index:10;display:flex;align-items:center;gap:17px;min-width:290px;padding:8px 14px 8px 8px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(12,17,27,.12);box-shadow:0 8px 30px rgba(0,0,0,.08);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);pointer-events:auto}
+.abbs-ambient .ambient-clock-face{flex:0 0 76px;width:76px;height:76px;border:1px solid rgba(255,255,255,.8);background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.38) 0 2px,transparent 3px),repeating-conic-gradient(from 0deg,rgba(255,255,255,.8) 0deg 1deg,transparent 1deg 30deg),rgba(255,255,255,.035);box-shadow:0 0 25px rgba(255,255,255,.13),inset 0 0 15px rgba(255,255,255,.09)}
+.abbs-ambient .ambient-clock-face:before{inset:8px;border-color:rgba(255,255,255,.32)}
+.abbs-ambient .clock-hour{height:19px;width:2px;background:#fff}
+.abbs-ambient .clock-minute{height:27px;width:2px;background:#fff}
+.abbs-ambient .clock-second{height:30px;width:1.5px;background:#d8f3d8}
+.abbs-ambient .ambient-clock-copy{gap:5px}
+.abbs-ambient .ambient-clock-copy small{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.88)}
+.abbs-ambient .ambient-clock-copy strong{font-size:clamp(28px,3vw,40px);letter-spacing:-.6px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.abbs-ambient .ambient-clock-copy em{font-size:8px;letter-spacing:1.5px;color:rgba(255,255,255,.78)}
+.abbs-ambient:fullscreen .ambient-topline,.abbs-ambient.mobile-fullscreen .ambient-topline{z-index:20}
+.abbs-ambient:fullscreen .ambient-clock,.abbs-ambient.mobile-fullscreen .ambient-clock{min-width:330px;padding:9px 17px 9px 9px;gap:19px;transform:none;background:rgba(10,15,24,.08);border-color:rgba(255,255,255,.2);box-shadow:0 8px 32px rgba(0,0,0,.08);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+.abbs-ambient:fullscreen .ambient-clock-face,.abbs-ambient.mobile-fullscreen .ambient-clock-face{flex-basis:90px;width:90px;height:90px}
+.abbs-ambient:fullscreen .ambient-clock-copy strong,.abbs-ambient.mobile-fullscreen .ambient-clock-copy strong{font-size:clamp(36px,4vw,52px)}
+.abbs-ambient:fullscreen .ambient-clock-copy small,.abbs-ambient.mobile-fullscreen .ambient-clock-copy small{font-size:10px}
+.abbs-ambient:fullscreen .ambient-clock-copy em,.abbs-ambient.mobile-fullscreen .ambient-clock-copy em{font-size:9px}
+@media(max-width:700px){
+ .abbs-ambient .ambient-topline{align-items:flex-start;flex-direction:column;gap:12px}
+ .abbs-ambient .ambient-topline>span{font-size:10px;letter-spacing:2px;padding:9px 12px}
+ .abbs-ambient .ambient-top-actions{width:100%;justify-content:space-between}
+ .abbs-ambient .ambient-clock{flex:1;min-width:0;max-width:340px;gap:11px;padding:6px 10px 6px 6px;background:rgba(10,15,24,.07);border-color:rgba(255,255,255,.16);backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px)}
+ .abbs-ambient .ambient-clock-face{flex-basis:62px;width:62px;height:62px}
+ .abbs-ambient .clock-hour{height:15px}.abbs-ambient .clock-minute{height:22px}.abbs-ambient .clock-second{height:24px}
+ .abbs-ambient .ambient-clock-copy strong{font-size:clamp(25px,7vw,34px)}
+ .abbs-ambient .ambient-clock-copy small{font-size:8px}.abbs-ambient .ambient-clock-copy em{font-size:7px}
+ .abbs-ambient .ambient-fullscreen{flex:0 0 auto}
+ .abbs-ambient:fullscreen .ambient-clock,.abbs-ambient.mobile-fullscreen .ambient-clock{min-width:0;max-width:calc(100vw - 120px);gap:9px;padding:5px 8px 5px 5px;background:rgba(10,15,24,.05);backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px)}
+ .abbs-ambient:fullscreen .ambient-clock-face,.abbs-ambient.mobile-fullscreen .ambient-clock-face{flex-basis:58px;width:58px;height:58px}
+ .abbs-ambient:fullscreen .ambient-clock-copy strong,.abbs-ambient.mobile-fullscreen .ambient-clock-copy strong{font-size:clamp(23px,6vw,30px)}
+ .abbs-ambient:fullscreen .ambient-clock-copy small,.abbs-ambient.mobile-fullscreen .ambient-clock-copy small{font-size:7px}
+ .abbs-ambient:fullscreen .ambient-clock-copy em,.abbs-ambient.mobile-fullscreen .ambient-clock-copy em{font-size:6px}
+}
