@@ -99,7 +99,7 @@ function Music(){
  const [scene,setScene]=useState(0);const [auto,setAuto]=useState(true);const [visualFilter,setVisualFilter]=useState('all');const [time,setTime]=useState(()=>new Date());const loungeRef=useRef(null);const [isFullscreen,setIsFullscreen]=useState(false);
  const audioRef=useRef(null);const melodyTimer=useRef(null);const [isPlaying,setIsPlaying]=useState(false);const [volume,setVolume]=useState(.32);const [audioMessage,setAudioMessage]=useState('');
  useEffect(()=>{const sync=()=>setIsFullscreen(Boolean(document.fullscreenElement));document.addEventListener('fullscreenchange',sync);return()=>document.removeEventListener('fullscreenchange',sync);},[]);
- const toggleFullscreen=async()=>{try{if(!document.fullscreenElement){await loungeRef.current?.requestFullscreen?.();}else{await document.exitFullscreen?.();}}catch(e){console.warn('Fullscreen is unavailable in this browser.',e);}};
+ const toggleFullscreen=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen?.();setIsFullscreen(false);return;}const el=loungeRef.current;if(el?.requestFullscreen){await el.requestFullscreen();setIsFullscreen(true);}else{setIsFullscreen(v=>!v);}}catch(e){setIsFullscreen(v=>!v);}};
  useEffect(()=>{const clock=setInterval(()=>setTime(new Date()),1000);return()=>clearInterval(clock);},[]);
  useEffect(()=>{if(!auto)return;const timer=setInterval(()=>setScene(v=>{const pool=scenes.map((item,i)=>({item,i})).filter(x=>visualFilter==='all'||x.item.kind===visualFilter);const p=pool.findIndex(x=>x.i===v);return pool[(p+1)%pool.length]?.i??v;}),18000);return()=>clearInterval(timer);},[auto,visualFilter]);
  useEffect(()=>{const audio=audioRef.current;if(audio?.master&&audio.context){try{audio.master.gain.setTargetAtTime(volume,audio.context.currentTime,.08);}catch(e){}}},[volume]);
@@ -190,7 +190,7 @@ function Music(){
  const radioItems=[...visibleCurated,...radioResults].filter((st,i,arr)=>arr.findIndex(x=>x.url===st.url)===i);
  return <section className="music-section section-wrap section-pad" id="music">
   <SectionTitle eyebrow="07 / A QUIETER CORNER">Find your <span className="muted">slow moment.</span></SectionTitle>
-  <div ref={loungeRef} className="abbs-ambient" style={{'--scene-image':`url("${current.image}")`}}>
+  <div ref={loungeRef} className={isFullscreen?'abbs-ambient mobile-fullscreen':'abbs-ambient'} style={{'--scene-image':`url("${current.image}")`}}>
    <div className="ambient-photo" key={current.image} style={{backgroundImage:`url("${current.image}")`}}/>{current.video&&<video className="ambient-video" key={current.video} autoPlay muted loop playsInline poster={current.image}><source src={current.video} type="video/mp4"/></video>}<div className="ambient-shade"/><div className="ambient-grain"/>
    <div className="ambient-stars" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><div className="ambient-moon" aria-hidden="true"/>
    <div className="ambient-content">
