@@ -192,15 +192,14 @@ function Music(){
   {name:'SomaFM · Groove Salad',country:'Global · Downtempo / Chill',category:'peace',url:'https://ice1.somafm.com/groovesalad-128-mp3',homepage:'https://somafm.com/groovesalad/'},
   {name:'Radio Paradise · Mellow Mix',country:'Global · Mellow / Eclectic',category:'sad',url:'https://stream.radioparadise.com/mellow-320',homepage:'https://radioparadise.com/'}
  ];
- const radioFilters=[{id:'focus',label:'STUDY · WORK FOCUS',tag:'focus'},{id:'nepali',label:'NEPALI INSTRUMENTAL',tag:'nepali'},{id:'nepal',label:'🇳🇵 NEPAL RADIO',tag:'nepal'},{id:'anime',label:'ANIME · SAD',tag:'anime'},{id:'peace',label:'PEACE · FLUTE',tag:'flute'},{id:'guitar',label:'PEACEFUL GUITAR',tag:'guitar'}];
+ const radioFilters=[{id:'focus',label:'STUDY · WORK FOCUS',tag:'focus'},{id:'nepali',label:'NEPALI INSTRUMENTAL',tag:'nepali'},{id:'anime',label:'ANIME · SAD',tag:'anime'},{id:'peace',label:'PEACE · FLUTE',tag:'flute'},{id:'guitar',label:'PEACEFUL GUITAR',tag:'guitar'}];
  const visibleCurated=curatedStations.filter(st=>{if(radioCategory==='focus')return ['SomaFM · Drone Zone','SomaFM · Space Station','SomaFM · Groove Salad'].includes(st.name);if(radioCategory==='nepali')return false;if(radioCategory==='anime')return ['SomaFM · Lush','Radio Paradise · Mellow Mix'].includes(st.name);if(radioCategory==='peace')return ['SomaFM · Drone Zone','SomaFM · Space Station'].includes(st.name);if(radioCategory==='guitar')return ['SomaFM · Lush','Radio Paradise · Mellow Mix'].includes(st.name);return true;});
  useEffect(()=>{
   let alive=true;const controller=new AbortController();
   const load=async()=>{setRadioLoading(true);setRadioError('');try{
    const filter=radioFilters.find(x=>x.id===radioCategory)||radioFilters[0];
    const query=radioSearch.trim();
-   const params=new URLSearchParams({limit:radioCategory==='nepal'?'1000':'45',hidebroken:'true',order:'clickcount',reverse:'true'});
-   if(radioCategory==='nepal')params.set('countrycode','NP');
+   const params=new URLSearchParams({limit:'45',hidebroken:'true',order:'clickcount',reverse:'true'});
    if(query)params.set('name',query);
    else if(radioCategory==='nepali'){params.set('tag','nepali');params.set('countrycode','NP');}
    else if(radioCategory==='anime')params.set('tag','chillout');
@@ -238,7 +237,7 @@ function Music(){
       <div className="ambient-radio-top"><span className="ambient-radio-brand"><i/> LIVE RADIO <b>·</b> FREE STREAMS <em>ON AIR</em></span><label className="ambient-radio-search"><input value={radioSearch} onChange={e=>setRadioSearch(e.target.value)} placeholder="Search stations…" aria-label="Search radio stations"/><small>⌕</small></label></div>
       <div className="ambient-radio-filters" role="group" aria-label="Music categories">{radioFilters.map(f=><button type="button" key={f.id} className={radioCategory===f.id?'active':''} onClick={()=>{setRadioCategory(f.id);setShowRadio(true);}}>{f.label}</button>)}</div>
       <div className="ambient-radio-now"><span className="ambient-radio-equalizer">{radioPlaying?'♫':'♪'}</span><span className="ambient-radio-track"><small>{radioPlaying?'NOW PLAYING':'SELECT A LIVE STATION'}</small><strong>{radioStation?.name||'Choose your sound'}</strong></span><button type="button" className="ambient-radio-play" onClick={toggleRadio} disabled={!radioStation}>{radioPlaying?'Ⅱ':'▶'}</button><label><small>VOL</small><input type="range" min="0" max="1" step=".01" value={radioVolume} onChange={e=>changeRadioVolume(Number(e.target.value))} aria-label="Radio volume"/></label></div>
-      <div className={`ambient-radio-stations ${radioCategory==='nepal'?'nepal-radio-list':''}`}>{radioItems.slice(0,radioCategory==='nepal'?radioItems.length:8).map((st,i)=><button type="button" className={radioStation?.url===st.url?'active':''} key={st.url} onClick={()=>playRadio(st)} title={st.country||st.name}><span>{String(i+1).padStart(2,'0')}</span><strong>{st.name}</strong><i>{radioStation?.url===st.url&&radioPlaying?'Ⅱ':'▶'}</i></button>)}</div>
+      <div className="ambient-radio-stations">{radioItems.slice(0,8).map((st,i)=><button type="button" className={radioStation?.url===st.url?'active':''} key={st.url} onClick={()=>playRadio(st)} title={st.country||st.name}><span>{String(i+1).padStart(2,'0')}</span><strong>{st.name}</strong><i>{radioStation?.url===st.url&&radioPlaying?'Ⅱ':'▶'}</i></button>)}</div>
       {radioLoading&&<small className="ambient-radio-hint">FINDING STATIONS…</small>}{radioError&&<small className="ambient-radio-error" role="status">{radioError}</small>}
      </div>}
     </div>
