@@ -954,9 +954,3 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
 .noise{display:none!important}
 @media (hover:none),(pointer:coarse){.mist-field{display:none!important}.site-header{backdrop-filter:none!important}.local-clock{backdrop-filter:none!important}.ambient-grain{display:none!important}}
 @media (prefers-reduced-motion:reduce){.mist-field,.noise,.cursor-glow{display:none!important}}
-
-/* Dedicated Nepal Radio catalogue: show the full station list without horizontal scrolling. */
-.ambient-radio-stations.nepal-radio-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));max-height:310px;overflow-y:auto;overflow-x:hidden;padding:10px 3px;align-content:start}
-.ambient-radio-stations.nepal-radio-list button{min-width:0;max-width:none;width:100%;justify-content:space-between}
-.ambient-radio-stations.nepal-radio-list button strong{max-width:none;flex:1;text-align:left}
-@media(max-width:650px){.ambient-radio-stations.nepal-radio-list{grid-template-columns:1fr;max-height:360px}}
