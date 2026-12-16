@@ -954,3 +954,29 @@ button:focus-visible,a:focus-visible{outline:2px solid #e4e1b2!important;outline
 .noise{display:none!important}
 @media (hover:none),(pointer:coarse){.mist-field{display:none!important}.site-header{backdrop-filter:none!important}.local-clock{backdrop-filter:none!important}.ambient-grain{display:none!important}}
 @media (prefers-reduced-motion:reduce){.mist-field,.noise,.cursor-glow{display:none!important}}
+
+
+/* Low-power presentation for touch devices */
+@media (hover: none), (pointer: coarse) {
+  .noise,
+  .ambient-grain,
+  .ambient-stars,
+  .ambient-moon { display: none !important; }
+  .ambient-photo {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: brightness(.78) !important;
+  }
+  .ambient-video { display: none !important; }
+  .ambient-live-dot { animation: none !important; box-shadow: none !important; }
+  .abbs-ambient,
+  .abbs-ambient * { scroll-behavior: auto; }
+  .site-header,
+  .local-clock,
+  .ambient-clock,
+  .ambient-audio,
+  .ambient-controls button,
+  .ambient-fullscreen { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .hero-home:after { box-shadow: none !important; }
+}
