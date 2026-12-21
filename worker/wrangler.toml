@@ -1,0 +1,6 @@
+name = "abbs-ai-api"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+
+[vars]
+OPENAI_MODEL = "gpt-6.3-astra"
