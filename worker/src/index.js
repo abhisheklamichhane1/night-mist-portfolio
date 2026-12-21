@@ -48,6 +48,11 @@ export default {
     if (request.method === "GET" && url.pathname.endsWith("/health")) return json({ status: "ok", service: "abbs-ai" }, 200, origin || config.origin);
     if (request.method !== "POST") return json({ error: "Method not allowed." }, 405, origin || config.origin);
     if (!env.OPENAI_API_KEY) return json({ error: "AI service is not configured yet." }, 503, origin || config.origin);
+    if (env.RATE_LIMITER) {
+      const ip = request.headers.get("CF-Connecting-IP") || "anonymous";
+      const limit = await env.RATE_LIMITER.limit({ key: ip });
+      if (!limit.success) return json({ error: "You’ve sent a few messages quickly. Please wait a moment and try again." }, 429, origin || config.origin);
+    }
 
     let body;
     try {
