@@ -46,16 +46,16 @@ export default {
       "Vary": "Origin"
     }});
     if (request.method === "GET" && url.pathname.endsWith("/health")) return json({ status: "ok", service: "abbs-ai" }, 200, origin || config.origin);
-    if (request.method !== "POST") return json({ error: "Method not allowed." }, 405, config.origin);
-    if (!env.OPENAI_API_KEY) return json({ error: "AI service is not configured yet." }, 503, config.origin);
+    if (request.method !== "POST") return json({ error: "Method not allowed." }, 405, origin || config.origin);
+    if (!env.OPENAI_API_KEY) return json({ error: "AI service is not configured yet." }, 503, origin || config.origin);
 
     let body;
     try {
       const raw = await request.text();
-      if (raw.length > 18000) return json({ error: "That message is too large. Please shorten it." }, 413, config.origin);
+      if (raw.length > 18000) return json({ error: "That message is too large. Please shorten it." }, 413, origin || config.origin);
       body = JSON.parse(raw);
     } catch {
-      return json({ error: "Invalid request body." }, 400, config.origin);
+      return json({ error: "Invalid request body." }, 400, origin || config.origin);
     }
 
     const mode = body.mode === "recruiter" ? "recruiter" : "explore";
@@ -64,7 +64,7 @@ export default {
       .filter(item => item && ["user", "assistant"].includes(item.role) && typeof item.content === "string")
       .map(item => ({ role: item.role, content: item.content.slice(0, 1200) }));
     if (!safeMessages.length || safeMessages[safeMessages.length - 1].role !== "user") {
-      return json({ error: "Please send a message to begin." }, 400, config.origin);
+      return json({ error: "Please send a message to begin." }, 400, origin || config.origin);
     }
 
     try {
@@ -85,14 +85,14 @@ export default {
       const data = await response.json();
       if (!response.ok) {
         console.error("OpenAI API error", response.status, data?.error?.type || "unknown");
-        return json({ error: "The AI service could not complete that request. Please try again shortly." }, 502, config.origin);
+        return json({ error: "The AI service could not complete that request. Please try again shortly." }, 502, origin || config.origin);
       }
       const reply = data.output_text || (data.output || []).flatMap(item => item.content || []).filter(item => item.type === "output_text").map(item => item.text).join("\n");
-      if (!reply) return json({ error: "The assistant did not return a reply. Please try again." }, 502, config.origin);
-      return json({ reply }, 200, config.origin);
+      if (!reply) return json({ error: "The assistant did not return a reply. Please try again." }, 502, origin || config.origin);
+      return json({ reply }, 200, origin || config.origin);
     } catch (error) {
       console.error("Assistant request failed", error?.name || "Error");
-      return json({ error: "Unable to reach the AI service. Please try again." }, 502, config.origin);
+      return json({ error: "Unable to reach the AI service. Please try again." }, 502, origin || config.origin);
     }
   }
 };
