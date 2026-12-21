@@ -1,0 +1,29 @@
+name: Portfolio build check
+on:
+  push:
+    branches:
+      - "feature/**"
+  pull_request:
+    branches:
+      - master
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Check Worker JavaScript syntax
+        run: node --check worker/src/index.js
+      - name: Build Vite portfolio
+        env:
+          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
+          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
+          VITE_ABBS_AI_ENDPOINT: ${{ vars.VITE_ABBS_AI_ENDPOINT }}
+        run: npm run build
